@@ -90,11 +90,6 @@ export const profile = {
   location: 'Karawang, Indonesia',
   highlights: [
     {
-      value: '70%',
-      label: 'Error Reduced',
-      context: 'QA Automation, PT Asian Isuzu Casting Center',
-    },
-    {
       value: '1st Place',
       label: 'Technovision 2025',
       context: 'Software Innovation Winner, Resdigaza',

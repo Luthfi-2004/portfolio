@@ -35,13 +35,17 @@ export interface TimelineItem {
 export interface ScrollTimelineProps {
   /** Timeline entries in order. First item starts fullscreen. */
   items: TimelineItem[];
-  /** Vertical scroll distance devoted to each transition, in vh units. @default 110 */
+  /** Vertical scroll distance devoted to each transition, in vh units. @default 160 */
   scrollPerItem?: number;
+  /** Fraction of each panel segment kept stationary for reading before collapsing (0..0.6). @default 0.32 */
+  holdRatio?: number;
+  /** Extra trailing scroll distance (in vh) so the final panel stays pinned for reading. @default 70 */
+  endHoldVh?: number;
   /** Final year rotation (degrees, counter-clockwise). @default 82 */
   rotationAmount?: number;
   /** CSS font-size for the oversized year. @default "clamp(5.5rem, 18vw, 19rem)" */
   yearSize?: string;
-  /** Easing curve applied to each panel transition. @default "easeInOutQuart" */
+  /** Easing curve applied to each panel transition. @default "easeInOutCubic" */
   easing?: 'linear' | 'easeInOutCubic' | 'easeInOutQuart';
   /** Optional top-left section kicker rendered inside the sticky frame. */
   sectionLabel?: string;
@@ -81,10 +85,12 @@ function getReducedMotionServerSnapshot() {
 
 export function ScrollTimeline({
   items,
-  scrollPerItem = 110,
+  scrollPerItem = 160,
+  holdRatio = 0.32,
+  endHoldVh = 70,
   rotationAmount = 82,
   yearSize = 'clamp(5.5rem, 18vw, 19rem)',
-  easing = 'easeInOutQuart',
+  easing = 'easeInOutCubic',
   sectionLabel,
   ariaLabel = 'Experience timeline',
   className,
@@ -92,7 +98,7 @@ export function ScrollTimeline({
   const trackRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const yearRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const configRef = useRef({ easing, rotationAmount });
+  const configRef = useRef({ easing, rotationAmount, holdRatio, scrollPerItem, endHoldVh });
 
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -102,12 +108,13 @@ export function ScrollTimeline({
 
   const count = items.length;
   const transitions = Math.max(count - 1, 0);
+  const totalScrollVh = transitions * scrollPerItem + (count > 0 ? endHoldVh : 0);
 
   useEffect(() => {
-    configRef.current = { easing, rotationAmount };
+    configRef.current = { easing, rotationAmount, holdRatio, scrollPerItem, endHoldVh };
     panelRefs.current.length = count;
     yearRefs.current.length = count;
-  }, [easing, rotationAmount, count]);
+  }, [easing, rotationAmount, holdRatio, scrollPerItem, endHoldVh, count]);
 
   useEffect(() => {
     if (reducedMotion || transitions === 0) return;
@@ -122,8 +129,20 @@ export function ScrollTimeline({
       const rect = track.getBoundingClientRect();
       const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
       const rawProgress = Math.max(0, Math.min(1, -rect.top / scrollable));
-      const scaled = rawProgress * transitions;
-      const { easing: currentEasing, rotationAmount: currentRotation } = configRef.current;
+      const {
+        easing: currentEasing,
+        rotationAmount: currentRotation,
+        holdRatio: currentHold,
+        scrollPerItem: itemVh,
+        endHoldVh: tailVh,
+      } = configRef.current;
+
+      const transitionTotalVh = transitions * itemVh;
+      const totalVh = Math.max(1, transitionTotalVh + tailVh);
+      const transitionProgress = Math.max(0, Math.min(1, (rawProgress * totalVh) / Math.max(1, transitionTotalVh)));
+      const scaled = transitionProgress * transitions;
+      const clampedHold = Math.max(0, Math.min(0.6, currentHold));
+      const moveSpan = Math.max(0.05, 1 - clampedHold);
 
       for (let i = 0; i < count; i++) {
         const panel = panelRefs.current[i];
@@ -139,7 +158,8 @@ export function ScrollTimeline({
         }
 
         const localT = Math.max(0, Math.min(1, scaled - i));
-        const eased = applyEasing(localT, currentEasing);
+        const activeT = Math.max(0, Math.min(1, (localT - clampedHold) / moveSpan));
+        const eased = applyEasing(activeT, currentEasing);
         const clipRight = (eased * 100).toFixed(3);
         const deg = (eased * currentRotation).toFixed(3);
 
@@ -189,9 +209,6 @@ export function ScrollTimeline({
                       {sectionLabel}
                     </p>
                   )}
-                  <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em]" style={{ color: muted }}>
-                    {item.index ? `${item.index} / 0${count}` : `0${i + 1} / 0${count}`}
-                  </p>
                 </div>
 
                 <div className="max-w-2xl">
@@ -253,7 +270,7 @@ export function ScrollTimeline({
     <div
       ref={trackRef}
       className={cn('relative w-full', className)}
-      style={{ height: `calc(100svh + ${transitions * scrollPerItem}vh)` }}
+      style={{ height: `calc(100svh + ${totalScrollVh}vh)` }}
       role="region"
       aria-label={ariaLabel}
     >
@@ -262,7 +279,6 @@ export function ScrollTimeline({
           const muted = item.mutedForeground ?? item.foreground;
           const border = item.borderColor ?? 'currentColor';
           const pillBg = item.pillBackground ?? 'transparent';
-          const counterLabel = item.index ? `${item.index} / 0${count}` : `0${i + 1} / 0${count}`;
 
           return (
             <div
@@ -286,33 +302,22 @@ export function ScrollTimeline({
                 aria-hidden="true"
               />
 
-              {/* Top-left era counter & section label */}
-              <div className="absolute top-22 left-6 z-10 hidden sm:block sm:top-28 sm:left-10 lg:left-16 xl:left-20">
-                {sectionLabel && (
+              {/* Top-left section label */}
+              {sectionLabel && (
+                <div className="absolute top-22 left-6 z-10 hidden sm:block sm:top-28 sm:left-10 lg:left-16 xl:left-20">
                   <p className="font-mono text-xs uppercase tracking-[0.14em]" style={{ color: muted }}>
                     {sectionLabel}
                   </p>
-                )}
-                <p
-                  className="mt-2 font-mono text-xs uppercase tracking-[0.16em]"
-                  style={{ color: muted }}
-                >
-                  {counterLabel}
-                </p>
-              </div>
+                </div>
+              )}
 
               {/* Upper-right editorial details block */}
               <div className="absolute top-22 right-6 left-6 z-10 sm:top-28 sm:right-10 sm:left-auto sm:w-[min(36rem,50vw)] lg:right-16 xl:right-20">
-                <div className="flex items-center justify-between gap-4 sm:hidden">
-                  {sectionLabel && (
-                    <p className="font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: muted }}>
-                      {sectionLabel}
-                    </p>
-                  )}
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: muted }}>
-                    {counterLabel}
-                  </span>
-                </div>
+                {sectionLabel && (
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] sm:hidden" style={{ color: muted }}>
+                    {sectionLabel}
+                  </p>
+                )}
 
                 {item.title && (
                   <h3 className="font-display mt-2 text-2xl font-bold tracking-tight sm:mt-0 sm:text-3xl lg:text-4xl">

@@ -38,7 +38,7 @@ export default function FooterSection() {
         <AnimatedContent distance={24} duration={0.65} threshold={0.02}>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#a1a1aa]">05 / Contact</p>
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#a1a1aa]">Contact</p>
               <h2 className="font-display mt-3 text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
                 Direct Engineering Inquiries
               </h2>

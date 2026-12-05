@@ -40,9 +40,7 @@ export default function ProjectsSection() {
           <div className="flex h-full flex-col justify-between gap-6">
             <div className="flex flex-col gap-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5 font-mono text-xs text-[#a1a1aa]">
-                  <span className="text-white">{project.index}</span>
-                  <span aria-hidden="true">/</span>
+                <div className="font-mono text-xs text-[#a1a1aa]">
                   <span>{project.category}</span>
                 </div>
                 <span className="rounded border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-[#e4e4e7]">
@@ -64,12 +62,11 @@ export default function ProjectsSection() {
                   <span>System Architecture</span>
                 </div>
                 <ol className="m-0 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2">
-                  {project.architecture.map((stage, idx) => (
+                  {project.architecture.map(stage => (
                     <li
                       key={stage}
-                      className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-2.5 py-2 text-xs text-[#e4e4e7]"
+                      className="flex items-center rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-2 text-xs text-[#e4e4e7]"
                     >
-                      <span className="font-mono text-[11px] text-[#a1a1aa]">0{idx + 1}</span>
                       <span className="leading-snug">{stage}</span>
                     </li>
                   ))}
@@ -129,7 +126,7 @@ export default function ProjectsSection() {
         <AnimatedContent distance={32} duration={0.7}>
           <div className="mb-10 flex flex-col gap-4 sm:mb-12 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#a1a1aa]">01 / Selected Projects</p>
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#a1a1aa]">Selected Projects</p>
               <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 Systems Built &amp; Shipped
               </h2>
@@ -179,7 +176,7 @@ export default function ProjectsSection() {
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
               <div>
                 <p className="font-mono text-xs text-[#a1a1aa]">
-                  {selected.index} / {selected.category} / {selected.year}
+                  {selected.category} · {selected.year}
                 </p>
                 <h3 id="project-modal-title" className="font-display mt-1.5 text-2xl font-bold text-white">
                   {selected.title}
@@ -203,12 +200,11 @@ export default function ProjectsSection() {
               <div>
                 <h4 className="font-mono text-xs uppercase tracking-[0.12em] text-[#a1a1aa]">Architecture Pipeline</h4>
                 <ol className="mt-3 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2">
-                  {selected.architecture.map((step, i) => (
+                  {selected.architecture.map(step => (
                     <li
                       key={step}
-                      className="flex items-center gap-2.5 rounded-lg border border-white/10 bg-[#111113] px-3 py-2.5 text-xs text-white"
+                      className="flex items-center rounded-lg border border-white/10 bg-[#111113] px-3 py-2.5 text-xs text-white"
                     >
-                      <span className="font-mono text-[#a1a1aa]">0{i + 1}</span>
                       <span>{step}</span>
                     </li>
                   ))}

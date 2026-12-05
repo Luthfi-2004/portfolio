@@ -53,7 +53,6 @@ export default function ExperienceSection() {
         const theme = ERA_THEMES[idx] ?? ERA_THEMES[0];
         return {
           year: theme.year,
-          index: `0${idx + 1}`,
           title: exp.role,
           subtitle: `${exp.company} / ${exp.period}`,
           meta: `${exp.location} / ${exp.focus}`,
@@ -91,10 +90,12 @@ export default function ExperienceSection() {
 
       <ScrollTimeline
         items={timelineItems}
-        scrollPerItem={105}
+        scrollPerItem={165}
+        holdRatio={0.34}
+        endHoldVh={75}
         rotationAmount={82}
-        easing="easeInOutQuart"
-        sectionLabel="02 / Experience & Stack"
+        easing="easeInOutCubic"
+        sectionLabel="Experience & Stack"
         ariaLabel="Industrial experience timeline"
       />
 

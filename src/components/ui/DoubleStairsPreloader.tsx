@@ -98,7 +98,7 @@ export default function DoubleStairsPreloader() {
           LRN.
         </span>
         <span className="mt-3 font-mono text-xs tracking-[0.28em] text-[#a1a1aa] uppercase">
-          PORTFOLIO // 2026
+          PORTFOLIO
         </span>
       </motion.div>
     </div>

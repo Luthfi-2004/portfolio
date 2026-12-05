@@ -53,7 +53,7 @@ export default function CertificatesSection() {
           <div className="mb-10 flex flex-col gap-5 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#a1a1aa]">
-                03 / Certificates &amp; Awards
+                Certificates &amp; Awards
               </p>
               <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 Credentials &amp; Recognition

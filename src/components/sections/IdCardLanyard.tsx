@@ -51,7 +51,7 @@ function drawCoverImage(
   w: number,
   h: number,
   radius: number,
-  focalY = 0.18
+  focalY = 0.16
 ) {
   const imgRatio = img.naturalWidth / Math.max(1, img.naturalHeight);
   const boxRatio = w / h;
@@ -76,10 +76,9 @@ function drawCoverImage(
   ctx.clip();
   ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
 
-  // Subtle dark-ice vignette at the bottom edge so the portrait blends naturally with the obsidian pass.
-  const vignette = ctx.createLinearGradient(0, y + h * 0.65, 0, y + h);
+  const vignette = ctx.createLinearGradient(0, y + h * 0.72, 0, y + h);
   vignette.addColorStop(0, 'rgba(5, 8, 20, 0)');
-  vignette.addColorStop(1, 'rgba(5, 8, 20, 0.35)');
+  vignette.addColorStop(1, 'rgba(5, 8, 20, 0.28)');
   ctx.fillStyle = vignette;
   ctx.fillRect(x, y, w, h);
   ctx.restore();
@@ -95,159 +94,86 @@ function createFrontTexture(avatarImg: HTMLImageElement | null): string {
   const w = canvas.width;
   const h = canvas.height;
 
-  // Deep obsidian-slate base harmonized with the GradientASCII cobalt/ice horizon.
+  // Clean obsidian-slate card surface.
   const bg = ctx.createLinearGradient(0, 0, w, h);
   bg.addColorStop(0, '#0d1324');
-  bg.addColorStop(0.45, '#090b12');
+  bg.addColorStop(0.5, '#090b12');
   bg.addColorStop(1, '#050508');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle ice-blue metallic diagonal sheen.
+  // Subtle metallic sheen.
   const streak = ctx.createLinearGradient(0, 0, w, h * 0.72);
-  streak.addColorStop(0, 'rgba(165, 216, 255, 0.14)');
-  streak.addColorStop(0.42, 'rgba(56, 189, 248, 0.04)');
-  streak.addColorStop(1, 'rgba(30, 63, 216, 0.08)');
+  streak.addColorStop(0, 'rgba(165, 216, 255, 0.12)');
+  streak.addColorStop(0.45, 'rgba(56, 189, 248, 0.03)');
+  streak.addColorStop(1, 'rgba(30, 63, 216, 0.06)');
   ctx.fillStyle = streak;
   ctx.fillRect(0, 0, w, h);
 
-  // Outer silver-ice technical frame.
+  // Outer card frame.
   drawRoundedRect(ctx, 28, 28, w - 56, h - 56, 26);
-  ctx.strokeStyle = 'rgba(165, 216, 255, 0.34)';
+  ctx.strokeStyle = 'rgba(165, 216, 255, 0.28)';
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  // Inner hairline accent.
-  drawRoundedRect(ctx, 44, 44, w - 88, h - 88, 18);
-  ctx.strokeStyle = 'rgba(246, 248, 255, 0.09)';
-  ctx.lineWidth = 1;
-  ctx.stroke();
+  // Centered portrait photo.
+  const photoW = 360;
+  const photoH = 440;
+  const photoX = (w - photoW) / 2;
+  const photoY = 176;
 
-  // Header bar.
-  ctx.fillStyle = '#a5d8ff';
-  ctx.font = '600 20px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('PORTFOLIO PASS // 2026', 68, 178);
-
-  ctx.fillStyle = '#f6f8ff';
-  ctx.font = '800 22px system-ui, -apple-system, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('LRN.', w - 68, 178);
-  ctx.textAlign = 'left';
-
-  ctx.strokeStyle = 'rgba(165, 216, 255, 0.2)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(68, 206);
-  ctx.lineTo(w - 68, 206);
-  ctx.stroke();
-
-  // Profile portrait frame (or monogram fallback).
-  const photoX = 68;
-  const photoY = 228;
-  const photoW = 192;
-  const photoH = 236;
-
-  drawRoundedRect(ctx, photoX, photoY, photoW, photoH, 18);
+  drawRoundedRect(ctx, photoX, photoY, photoW, photoH, 24);
   ctx.fillStyle = '#0f172a';
   ctx.fill();
 
   if (avatarImg && avatarImg.complete && avatarImg.naturalWidth > 0) {
-    drawCoverImage(ctx, avatarImg, photoX, photoY, photoW, photoH, 18, 0.16);
+    drawCoverImage(ctx, avatarImg, photoX, photoY, photoW, photoH, 24, 0.15);
   } else {
-    const cx = photoX + photoW / 2;
+    const cx = w / 2;
     const cy = photoY + photoH / 2;
-    ctx.strokeStyle = 'rgba(165, 216, 255, 0.55)';
+    ctx.strokeStyle = 'rgba(165, 216, 255, 0.45)';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 72, 0, Math.PI * 2);
     ctx.stroke();
 
     ctx.fillStyle = '#f6f8ff';
-    ctx.font = '800 28px system-ui, -apple-system, sans-serif';
+    ctx.font = '800 36px system-ui, -apple-system, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('LRN', cx, cy + 10);
-    ctx.textAlign = 'left';
+    ctx.fillText('LRN', cx, cy + 12);
   }
 
-  drawRoundedRect(ctx, photoX, photoY, photoW, photoH, 18);
-  ctx.strokeStyle = 'rgba(165, 216, 255, 0.48)';
+  drawRoundedRect(ctx, photoX, photoY, photoW, photoH, 24);
+  ctx.strokeStyle = 'rgba(165, 216, 255, 0.42)';
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  const metaX = photoX + photoW + 28;
-  ctx.fillStyle = '#a5d8ff';
-  ctx.font = '600 16px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('CLASSIFICATION', metaX, 266);
+  // Name & role — clean, standard ID card layout.
+  ctx.textAlign = 'center';
 
   ctx.fillStyle = '#f6f8ff';
-  ctx.font = '700 23px system-ui, -apple-system, sans-serif';
-  ctx.fillText('INDUSTRIAL', metaX, 300);
-  ctx.fillText('ENGINEERING', metaX, 330);
+  ctx.font = '800 44px system-ui, -apple-system, sans-serif';
+  ctx.fillText('Luthfi Rafananda', w / 2, 704);
 
-  ctx.fillStyle = '#a1a1aa';
-  ctx.font = '500 16px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('ID: LRN-CV-2026', metaX, 372);
-  ctx.fillText('KARAWANG, ID', metaX, 400);
+  ctx.fillStyle = '#e4e4e7';
+  ctx.font = '700 34px system-ui, -apple-system, sans-serif';
+  ctx.fillText('Naufal', w / 2, 752);
 
-  drawRoundedRect(ctx, metaX, 420, 220, 38, 8);
-  ctx.fillStyle = 'rgba(56, 189, 248, 0.1)';
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(165, 216, 255, 0.3)';
-  ctx.lineWidth = 1.25;
-  ctx.stroke();
-
-  ctx.fillStyle = '#e0f2fe';
-  ctx.font = '600 15px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('VERIFIED PROFILE', metaX + 18, 444);
-
-  // Main Name typography.
-  ctx.fillStyle = '#f6f8ff';
-  ctx.font = '800 54px system-ui, -apple-system, sans-serif';
-  ctx.fillText('LUTHFI', 68, 536);
-  ctx.fillText('RAFANANDA', 68, 598);
-
-  ctx.fillStyle = '#a5d8ff';
-  ctx.font = '700 40px system-ui, -apple-system, sans-serif';
-  ctx.fillText('NAUFAL', 68, 650);
-
-  ctx.strokeStyle = 'rgba(165, 216, 255, 0.24)';
+  ctx.strokeStyle = 'rgba(165, 216, 255, 0.22)';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(68, 680);
-  ctx.lineTo(w - 68, 680);
+  ctx.moveTo(w / 2 - 140, 792);
+  ctx.lineTo(w / 2 + 140, 792);
   ctx.stroke();
 
-  ctx.fillStyle = '#f6f8ff';
+  ctx.fillStyle = '#a5d8ff';
   ctx.font = '600 24px system-ui, -apple-system, sans-serif';
-  ctx.fillText('AI & Computer Vision', 68, 722);
-  ctx.fillStyle = '#a5d8ff';
-  ctx.font = '500 21px system-ui, -apple-system, sans-serif';
-  ctx.fillText('Full-Stack Engineer · Industrial Digitalizer', 68, 756);
+  ctx.fillText('AI & Full-Stack Engineer', w / 2, 842);
 
-  // Technical readout box.
-  drawRoundedRect(ctx, 68, 788, w - 136, 86, 12);
-  ctx.fillStyle = 'rgba(56, 189, 248, 0.08)';
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(165, 216, 255, 0.24)';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
+  ctx.fillStyle = '#a1a1aa';
+  ctx.font = '500 18px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText('Karawang, Indonesia', w / 2, 924);
 
-  ctx.fillStyle = '#f6f8ff';
-  ctx.font = '700 26px system-ui, -apple-system, sans-serif';
-  ctx.fillText('70% ERROR REDUCED', 92, 826);
-  ctx.fillStyle = '#a5d8ff';
-  ctx.font = '500 16px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('QA AUTOMATION · MANUFACTURING TRACEABILITY', 92, 854);
-
-  // Bottom badge.
-  drawRoundedRect(ctx, 68, 898, w - 136, 68, 12);
-  ctx.fillStyle = '#f6f8ff';
-  ctx.fill();
-
-  ctx.fillStyle = '#050814';
-  ctx.font = '800 23px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText('1ST TECHNOVISION 2025', w / 2, 940);
   ctx.textAlign = 'left';
 
   return canvas.toDataURL('image/png');
@@ -271,57 +197,20 @@ function createBackTexture(): string {
   ctx.fillRect(0, 0, w, h);
 
   drawRoundedRect(ctx, 28, 28, w - 56, h - 56, 26);
-  ctx.strokeStyle = 'rgba(165, 216, 255, 0.3)';
+  ctx.strokeStyle = 'rgba(165, 216, 255, 0.28)';
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  ctx.fillStyle = '#a5d8ff';
-  ctx.font = '600 19px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('VERIFIED ENGINEERING PROFILE', 68, 174);
-
+  ctx.textAlign = 'center';
   ctx.fillStyle = '#f6f8ff';
-  ctx.font = '800 36px system-ui, -apple-system, sans-serif';
-  ctx.fillText('PROOF OF WORK &', 68, 230);
-  ctx.fillText('CREDENTIALS', 68, 276);
+  ctx.font = '800 32px system-ui, -apple-system, sans-serif';
+  ctx.fillText('LRN.', w / 2, 236);
 
-  ctx.strokeStyle = 'rgba(165, 216, 255, 0.2)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(68, 306);
-  ctx.lineTo(w - 68, 306);
-  ctx.stroke();
-
-  ctx.fillStyle = '#a5d8ff';
-  ctx.font = '600 17px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('CORE ENGINEERING STACK', 68, 352);
-
-  const stack = ['Python', 'YOLO', 'OpenCV', 'Laravel', 'Next.js', 'Go'];
-  const pillW = 182;
-  const pillH = 54;
-  stack.forEach((skill, idx) => {
-    const col = idx % 3;
-    const row = Math.floor(idx / 3);
-    const px = 68 + col * (pillW + 18);
-    const py = 376 + row * (pillH + 16);
-
-    drawRoundedRect(ctx, px, py, pillW, pillH, 10);
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.08)';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(165, 216, 255, 0.28)';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    ctx.fillStyle = '#f6f8ff';
-    ctx.font = '600 22px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(skill, px + pillW / 2, py + 35);
-  });
-  ctx.textAlign = 'left';
-
-  const qrSize = 236;
+  // Clean centered QR code.
+  const qrSize = 264;
   const qrX = (w - qrSize) / 2;
-  const qrY = 556;
-  drawRoundedRect(ctx, qrX - 18, qrY - 18, qrSize + 36, qrSize + 36, 16);
+  const qrY = 360;
+  drawRoundedRect(ctx, qrX - 22, qrY - 22, qrSize + 44, qrSize + 44, 18);
   ctx.fillStyle = '#f6f8ff';
   ctx.fill();
 
@@ -347,21 +236,14 @@ function createBackTexture(): string {
     }
   }
 
-  ctx.strokeStyle = 'rgba(165, 216, 255, 0.18)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(68, 868);
-  ctx.lineTo(w - 68, 868);
-  ctx.stroke();
+  ctx.fillStyle = '#e4e4e7';
+  ctx.font = '600 20px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText('github.com/Luthfi-2004', w / 2, 742);
 
-  ctx.fillStyle = '#f6f8ff';
-  ctx.font = '700 20px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText('DRAG TO SWING · CLICK TO FLIP', w / 2, 916);
+  ctx.fillStyle = '#a1a1aa';
+  ctx.font = '500 17px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText('luthfi.rafanandanaufal@gmail.com', w / 2, 784);
 
-  ctx.fillStyle = '#a5d8ff';
-  ctx.font = '500 16px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('github.com/Luthfi-2004', w / 2, 952);
   ctx.textAlign = 'left';
 
   return canvas.toDataURL('image/png');
@@ -380,7 +262,7 @@ function createStrapTexture(): string {
   ctx.fillStyle = '#0c1020';
   ctx.fillRect(0, 0, w, h);
 
-  ctx.strokeStyle = 'rgba(165, 216, 255, 0.28)';
+  ctx.strokeStyle = 'rgba(165, 216, 255, 0.22)';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(0, 18);
@@ -389,10 +271,10 @@ function createStrapTexture(): string {
   ctx.lineTo(w, h - 18);
   ctx.stroke();
 
-  ctx.fillStyle = '#f6f8ff';
+  ctx.fillStyle = '#e4e4e7';
   ctx.font = '700 32px ui-monospace, SFMono-Regular, Menlo, monospace';
   ctx.textBaseline = 'middle';
-  const phrase = 'LUTHFI RAFANANDA · INDUSTRIAL DIGITALIZER · ';
+  const phrase = 'LUTHFI RAFANANDA   ·   ';
   const textWidth = ctx.measureText(phrase).width;
   for (let x = 0; x < w + textWidth; x += textWidth) {
     ctx.fillText(phrase, x, h / 2);

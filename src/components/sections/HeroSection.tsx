@@ -132,23 +132,29 @@ export default function HeroSection() {
                 </div>
               </div>
 
-              <div className="mt-12 border-t border-[#a5d8ff]/20 pt-7 sm:mt-14">
-                <dl className="m-0 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-10">
-                  {profile.highlights.map(metric => (
-                    <div key={metric.label} className="flex flex-col gap-1">
-                      <dt className="font-mono text-xs tracking-[0.06em] text-[#a5d8ff]/90">
-                        {metric.context}
-                      </dt>
-                      <dd className="m-0 flex items-baseline gap-3">
-                        <span className="font-display text-3xl font-bold tracking-tight text-[#f6f8ff] sm:text-4xl">
-                          {metric.value}
-                        </span>
-                        <span className="text-sm font-medium text-[#e4e4e7]">{metric.label}</span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
+              {profile.highlights.length > 0 && (
+                <div className="mt-12 border-t border-[#a5d8ff]/20 pt-7 sm:mt-14">
+                  <dl
+                    className={`m-0 grid grid-cols-1 gap-6 ${
+                      profile.highlights.length > 1 ? 'sm:grid-cols-2 sm:gap-10' : ''
+                    }`}
+                  >
+                    {profile.highlights.map(metric => (
+                      <div key={metric.label} className="flex flex-col gap-1">
+                        <dt className="font-mono text-xs tracking-[0.06em] text-[#a5d8ff]/90">
+                          {metric.context}
+                        </dt>
+                        <dd className="m-0 flex items-baseline gap-3">
+                          <span className="font-display text-3xl font-bold tracking-tight text-[#f6f8ff] sm:text-4xl">
+                            {metric.value}
+                          </span>
+                          <span className="text-sm font-medium text-[#e4e4e7]">{metric.label}</span>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
             </AnimatedContent>
           </div>
         </div>

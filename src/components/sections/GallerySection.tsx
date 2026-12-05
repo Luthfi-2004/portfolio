@@ -22,7 +22,7 @@ export default function GallerySection() {
       <AnimatedContent distance={32} duration={0.7}>
         <div className="mb-10 w-full px-6 sm:mb-12 sm:px-10 lg:px-16 xl:px-20">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#a1a1aa]">
-            04 / Documentation Gallery
+            Documentation Gallery
           </p>
           <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Engineering Visual Log
