@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import {
@@ -21,6 +22,8 @@ export interface CarouselImageItem {
   alt: string;
   title?: string;
   subtitle?: string;
+  description?: string;
+  tags?: string[];
 }
 
 export interface Carousel003Props {
@@ -31,6 +34,93 @@ export interface Carousel003Props {
   loop?: boolean;
   autoplay?: boolean;
   spaceBetween?: number;
+}
+
+function GallerySlideCard({ image }: { image: CarouselImageItem }) {
+  const [hasError, setHasError] = useState(false);
+
+  if (hasError) {
+    return (
+      <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/14 bg-gradient-to-br from-[#121216] via-[#09090b] to-[#050505] p-6 sm:p-7">
+        {/* Subtle technical grid texture */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
+            backgroundSize: '32px 32px',
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 flex items-center justify-between gap-3">
+          {image.subtitle && (
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#a5d8ff]">
+              {image.subtitle}
+            </span>
+          )}
+          <span className="h-2 w-2 rounded-full bg-[#e4e4e7]/70" aria-hidden="true" />
+        </div>
+
+        <div className="relative z-10 my-auto py-4">
+          {image.title && (
+            <h3 className="font-display m-0 text-xl font-bold tracking-tight text-white sm:text-2xl">
+              {image.title}
+            </h3>
+          )}
+          {image.description && (
+            <p className="m-0 mt-3 text-xs leading-relaxed text-[#d4d4d8] sm:text-sm">
+              {image.description}
+            </p>
+          )}
+        </div>
+
+        {image.tags && image.tags.length > 0 && (
+          <ul className="relative z-10 m-0 flex list-none flex-wrap gap-1.5 border-t border-white/10 pt-4 p-0">
+            {image.tags.map(tag => (
+              <li
+                key={tag}
+                className="rounded border border-white/14 bg-[#050505]/80 px-2.5 py-1 font-mono text-[11px] text-[#e4e4e7]"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-white/14 bg-[#09090b]">
+      <img
+        className="h-full w-full object-cover"
+        src={image.src}
+        alt={image.alt}
+        draggable={false}
+        onError={() => setHasError(true)}
+      />
+      {(image.title || image.subtitle || image.description) && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050505]/95 via-[#050505]/70 to-transparent px-5 pt-14 pb-4">
+          {image.subtitle && (
+            <p className="m-0 font-mono text-[11px] uppercase tracking-[0.12em] text-[#a5d8ff]">
+              {image.subtitle}
+            </p>
+          )}
+          {image.title && (
+            <p className="m-0 mt-0.5 font-display text-base font-bold text-white sm:text-lg">
+              {image.title}
+            </p>
+          )}
+          {image.description && (
+            <p className="m-0 mt-1 line-clamp-2 text-xs leading-relaxed text-[#d4d4d8]">
+              {image.description}
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
 }
 
 export const Carousel_003 = ({
@@ -171,26 +261,7 @@ export const Carousel_003 = ({
         >
           {slides.map((image, index) => (
             <SwiperSlide key={`${image.src}-${index}`}>
-              <div className="relative h-full w-full overflow-hidden rounded-2xl border border-white/14 bg-[#09090b]">
-                <img
-                  className="h-full w-full object-cover"
-                  src={image.src}
-                  alt={image.alt}
-                  draggable={false}
-                />
-                {(image.title || image.subtitle) && (
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050505]/92 via-[#050505]/55 to-transparent px-5 pt-10 pb-4">
-                    {image.title && (
-                      <p className="m-0 font-display text-base font-bold text-white sm:text-lg">
-                        {image.title}
-                      </p>
-                    )}
-                    {image.subtitle && (
-                      <p className="m-0 mt-0.5 font-mono text-xs text-[#a1a1aa]">{image.subtitle}</p>
-                    )}
-                  </div>
-                )}
-              </div>
+              <GallerySlideCard image={image} />
             </SwiperSlide>
           ))}
 

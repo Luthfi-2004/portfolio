@@ -1,7 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+
+export interface TimelineStackItem {
+  label: string;
+  icon?: ReactNode;
+}
 
 export interface TimelineItem {
   /** Oversized year rendered bottom-left, e.g. "2026". */
@@ -18,8 +23,8 @@ export interface TimelineItem {
   description?: string;
   /** Key accomplishment bullet points. */
   points?: string[];
-  /** Technologies and tools used in this era. */
-  stack?: string[];
+  /** Technologies and tools used in this era (plain labels or SVG icon entries). */
+  stack?: Array<string | TimelineStackItem>;
   /** Panel background (any CSS color). */
   background: string;
   /** Primary foreground color (any CSS color). */
@@ -236,16 +241,33 @@ export function ScrollTimeline({
                     </ul>
                   )}
                   {item.stack && item.stack.length > 0 && (
-                    <ul className="m-0 mt-5 flex list-none flex-wrap gap-1.5 p-0">
-                      {item.stack.map(tool => (
-                        <li
-                          key={tool}
-                          className="rounded border px-2.5 py-1 font-mono text-[11px]"
-                          style={{ borderColor: border, backgroundColor: pillBg }}
-                        >
-                          {tool}
-                        </li>
-                      ))}
+                    <ul className="m-0 mt-5 flex list-none flex-wrap gap-2 p-0">
+                      {item.stack.map(entry => {
+                        const label = typeof entry === 'string' ? entry : entry.label;
+                        const icon = typeof entry === 'string' ? null : entry.icon;
+                        return (
+                          <li
+                            key={label}
+                            title={label}
+                            className={cn(
+                              'inline-flex items-center justify-center rounded-lg border transition-transform duration-200 hover:scale-105',
+                              icon ? 'h-10 w-10 text-lg' : 'px-2.5 py-1 font-mono text-[11px]'
+                            )}
+                            style={{ borderColor: border, backgroundColor: pillBg }}
+                          >
+                            {icon ? (
+                              <>
+                                <span aria-hidden="true" className="inline-flex items-center justify-center">
+                                  {icon}
+                                </span>
+                                <span className="sr-only">{label}</span>
+                              </>
+                            ) : (
+                              label
+                            )}
+                          </li>
+                        );
+                      })}
                     </ul>
                   )}
                 </div>
@@ -354,18 +376,35 @@ export function ScrollTimeline({
 
                 {item.stack && item.stack.length > 0 && (
                   <ul
-                    className="m-0 mt-4 flex list-none flex-wrap gap-1.5 p-0 sm:mt-5"
+                    className="m-0 mt-4 flex list-none flex-wrap gap-2 p-0 sm:mt-5"
                     aria-label={item.title ? `Technologies used for ${item.title}` : 'Technologies used'}
                   >
-                    {item.stack.map(tool => (
-                      <li
-                        key={tool}
-                        className="rounded border px-2.5 py-1 font-mono text-[11px]"
-                        style={{ borderColor: border, backgroundColor: pillBg }}
-                      >
-                        {tool}
-                      </li>
-                    ))}
+                    {item.stack.map(entry => {
+                      const label = typeof entry === 'string' ? entry : entry.label;
+                      const icon = typeof entry === 'string' ? null : entry.icon;
+                      return (
+                        <li
+                          key={label}
+                          title={label}
+                          className={cn(
+                            'group relative inline-flex items-center justify-center rounded-lg border transition-transform duration-200 hover:scale-105',
+                            icon ? 'h-10 w-10 text-[19px]' : 'px-2.5 py-1 font-mono text-[11px]'
+                          )}
+                          style={{ borderColor: border, backgroundColor: pillBg }}
+                        >
+                          {icon ? (
+                            <>
+                              <span aria-hidden="true" className="inline-flex items-center justify-center">
+                                {icon}
+                              </span>
+                              <span className="sr-only">{label}</span>
+                            </>
+                          ) : (
+                            label
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 )}
               </div>

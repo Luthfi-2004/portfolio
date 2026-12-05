@@ -9,10 +9,12 @@ export default function GallerySection() {
   const images: CarouselImageItem[] = useMemo(
     () =>
       galleryItems.map(item => ({
-        src: item.image,
+        src: item.photoPath,
         alt: item.alt,
         title: item.label,
         subtitle: `${item.category} · ${item.year}`,
+        description: item.description,
+        tags: item.contextTags,
       })),
     []
   );

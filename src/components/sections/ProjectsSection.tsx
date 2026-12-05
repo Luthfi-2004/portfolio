@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ExternalLink, Layers, X } from 'lucide-react';
+import { ExternalLink, Layers, Lock, TrendingUp, X } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa6';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
 import MagicBento, { type MagicBentoItem } from '@/components/reactbits/MagicBento';
 import { projects, type ProjectItem } from '@/data/portfolio';
@@ -75,10 +76,10 @@ export default function ProjectsSection() {
             </div>
 
             <div className="flex flex-col gap-4 border-t border-white/[0.08] pt-4">
-              <p className="m-0 text-xs leading-relaxed text-[#e4e4e7]">
-                <span className="font-mono text-[#a1a1aa]">Outcome: </span>
-                {project.outcome}
-              </p>
+              <div className="flex items-start gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-2 text-xs leading-relaxed text-[#f6f8ff]">
+                <TrendingUp size={14} className="mt-0.5 shrink-0 text-[#a5d8ff]" aria-hidden="true" />
+                <span>{project.impactMetric}</span>
+              </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label={`${project.title} technology stack`}>
@@ -98,11 +99,29 @@ export default function ProjectsSection() {
                       href={project.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={e => e.stopPropagation()}
                       className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#050505] transition-colors hover:bg-[#e4e4e7]"
                     >
-                      <span>Open Live Demo</span>
+                      <span>Live Demo</span>
                       <ExternalLink size={14} aria-hidden="true" />
                     </a>
+                  )}
+                  {project.repoUrl ? (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={e => e.stopPropagation()}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-white/20 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:border-white/45 hover:bg-white/[0.1]"
+                    >
+                      <FaGithub size={14} aria-hidden="true" />
+                      <span>Source Code</span>
+                    </a>
+                  ) : (
+                    <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-white/12 bg-[#050505] px-3.5 py-2 font-mono text-[11px] text-[#a1a1aa]">
+                      <Lock size={13} aria-hidden="true" />
+                      <span>Proprietary / Internal System</span>
+                    </span>
                   )}
                   <button
                     type="button"
@@ -235,21 +254,35 @@ export default function ProjectsSection() {
             </div>
 
             <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-              {selected.demoUrl ? (
-                <a
-                  href={selected.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#050505] transition-colors hover:bg-[#e4e4e7]"
-                >
-                  <span>Open Live Deployment</span>
-                  <ExternalLink size={16} aria-hidden="true" />
-                </a>
-              ) : (
-                <p className="m-0 font-mono text-xs text-[#a1a1aa]">
-                  {selected.deploymentType}: private or internal delivery (no public URL).
-                </p>
-              )}
+              <div className="flex flex-wrap items-center gap-2.5">
+                {selected.demoUrl && (
+                  <a
+                    href={selected.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#050505] transition-colors hover:bg-[#e4e4e7]"
+                  >
+                    <span>Open Live Deployment</span>
+                    <ExternalLink size={16} aria-hidden="true" />
+                  </a>
+                )}
+                {selected.repoUrl ? (
+                  <a
+                    href={selected.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-white/22 bg-white/[0.04] px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white/50 hover:bg-white/[0.1]"
+                  >
+                    <FaGithub size={16} aria-hidden="true" />
+                    <span>Source Code</span>
+                  </a>
+                ) : (
+                  <span className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-white/12 bg-[#050505] px-4 py-2.5 font-mono text-xs text-[#a1a1aa]">
+                    <Lock size={14} aria-hidden="true" />
+                    <span>Proprietary / Internal System (private factory delivery)</span>
+                  </span>
+                )}
+              </div>
 
               <button
                 type="button"

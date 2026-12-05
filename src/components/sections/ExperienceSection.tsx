@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
+import { Server } from 'lucide-react';
 import {
   SiPython,
   SiOpencv,
@@ -12,10 +13,31 @@ import {
   SiGo,
   SiMysql,
   SiPostgresql,
+  SiYolo,
+  SiMediapipe,
+  SiRaspberrypi,
+  SiCodeigniter,
+  SiExpress,
 } from 'react-icons/si';
 import LogoLoop, { type LogoItem } from '@/components/reactbits/LogoLoop';
 import { ScrollTimeline, type TimelineItem } from '@/components/ui/scroll-timeline';
 import { experiences } from '@/data/portfolio';
+
+const STACK_ICON_MAP: Record<string, ReactNode> = {
+  Python: <SiPython />,
+  YOLO: <SiYolo />,
+  OpenCV: <SiOpencv />,
+  MediaPipe: <SiMediapipe />,
+  Flask: <SiFlask />,
+  PHP: <SiPhp />,
+  Laravel: <SiLaravel />,
+  MySQL: <SiMysql />,
+  'ERP Integration': <Server className="h-[18px] w-[18px]" />,
+  'Raspberry Pi': <SiRaspberrypi />,
+  CodeIgniter: <SiCodeigniter />,
+  React: <SiReact />,
+  'Express.js': <SiExpress />,
+};
 
 const ERA_THEMES: Array<
   Pick<TimelineItem, 'year' | 'background' | 'foreground' | 'mutedForeground' | 'borderColor' | 'pillBackground'>
@@ -57,7 +79,10 @@ export default function ExperienceSection() {
           subtitle: `${exp.company} / ${exp.period}`,
           meta: `${exp.location} / ${exp.focus}`,
           points: exp.points,
-          stack: exp.stack,
+          stack: exp.stack.map(tool => ({
+            label: tool,
+            icon: STACK_ICON_MAP[tool],
+          })),
           background: theme.background,
           foreground: theme.foreground,
           mutedForeground: theme.mutedForeground,

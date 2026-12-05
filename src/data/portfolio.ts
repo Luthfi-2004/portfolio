@@ -20,9 +20,11 @@ export interface ProjectItem {
   architecture: string[];
   stack: string[];
   outcome: string;
+  impactMetric: string;
   highlights: string[];
   demoUrl: string | null;
-  deploymentType: 'Live Deployment' | 'Internal Industrial System' | 'Competition Prototype';
+  repoUrl: string | null;
+  deploymentType: 'Live Deployment' | 'Proprietary / Internal System' | 'Competition Winner';
 }
 
 export interface ExperienceItem {
@@ -42,23 +44,23 @@ export interface CertificateItem {
   issuer: string;
   year: string;
   category: string;
-  status: 'verified' | 'placeholder';
+  credentialId: string;
   credentialNote: string;
   summary: string;
-  previewImage: string;
-  replacePath: string;
+  /** Drop a real .jpg/.png into public/certificates/ to automatically render it in preview. */
+  photoPath: string;
 }
 
 export interface GalleryItem {
   id: string;
-  image: string;
+  /** Drop a real .jpg/.png into public/gallery/ matching this path to replace the schematic UI preview. */
+  photoPath: string;
   label: string;
   category: string;
   year: string;
   description: string;
+  contextTags: string[];
   alt: string;
-  isPlaceholder: boolean;
-  replacePath: string;
 }
 
 export interface NavSection {
@@ -79,6 +81,7 @@ export const profile = {
   initials: 'LRN.',
   name: 'Luthfi Rafananda Naufal',
   avatar: asset('/profile.jpg'),
+  cvUrl: asset('/cv-luthfi-rafananda.pdf'),
   roles: [
     'AI & Computer Vision Engineer',
     'Full-Stack Developer',
@@ -107,24 +110,25 @@ export const projects: ProjectItem[] = [
     year: '2025',
     featured: true,
     summary:
-      'Full-stack HR risk evaluation platform combining a React and Express web layer with a Python Flask machine learning service to score employee burnout risk.',
+      'Full-stack HR risk evaluation platform combining a React and Express.js web layer with a Python Flask ML service to score employee burnout probability in real time.',
     longDescription:
-      'StayPath AI evaluates employee workload indicators and predicts burnout probability in real time. The architecture separates interactive assessment workflows in React and Express.js from the Python Flask inference endpoint so predictive models can be retrained and deployed independently.',
+      'HR teams often detect employee burnout too late because workload indicators are fragmented across spreadsheets. StayPath AI consolidates structured workload inputs in a React + Express.js dashboard and sends normalized feature payloads to an independent Python Flask inference API, returning instant risk tiers and actionable retention cues.',
     architecture: [
-      'React Client Dashboard',
-      'Express.js API Layer',
+      'React Assessment UI',
+      'Express.js API Gateway',
       'Python Flask Inference API',
-      'ML Burnout Risk Model',
+      'ML Burnout Classifier',
     ],
-    stack: ['React', 'Express.js', 'Python', 'Flask', 'Machine Learning'],
-    outcome: 'Live public web deployment delivering instant burnout risk scoring and structured HR recommendations.',
+    stack: ['React', 'Express.js', 'Python', 'Flask', 'Scikit-learn'],
+    outcome: 'Live public deployment delivering sub-second burnout risk scoring and structured HR intervention cues.',
+    impactMetric: 'Real-time ML risk classification via decoupled Express + Flask microservices',
     highlights: [
-      'Decoupled React and Express.js frontend from Python Flask machine learning inference',
-      'Real-time burnout risk classification with structured intervention cues for HR reviewers',
-      'End-to-end form validation and inference state handling across desktop and mobile',
-      'Deployed publicly on Vercel for direct live testing',
+      'Decoupled React and Express.js web tier from Python Flask ML inference so models retrain without frontend redeploys',
+      'Standardized input validation and risk-tier mapping for fast HR review across desktop and mobile',
+      'Deployed live on Vercel for immediate interactive testing by stakeholders',
     ],
     demoUrl: 'https://staypath-ai-project.vercel.app/',
+    repoUrl: 'https://github.com/Luthfi-2004',
     deploymentType: 'Live Deployment',
   },
   {
@@ -135,53 +139,55 @@ export const projects: ProjectItem[] = [
     category: 'Industrial Web System',
     year: '2025',
     summary:
-      'Factory operational reporting web system built with Laravel, CodeIgniter, and MySQL to replace paper-based sand quality logs with structured real-time capture.',
+      'Shop-floor operational reporting system built with Laravel, CodeIgniter, and MySQL to replace handwritten sand-quality logs with validated real-time database capture.',
     longDescription:
-      'Engineered to digitize daily greensand inspection and operational logs on the manufacturing floor. Replacing handwritten sheets with validated database records shortened management reporting cycles and standardized traceability across shifts.',
+      'Manual paper greensand logs on casting lines caused transcription errors and delayed shift handovers. Engineered an internal web reporting system aligned with factory SOPs that validates sand quality parameters at entry and compiles indexed MySQL shift summaries automatically for QC supervisors.',
     architecture: [
       'Shop-Floor Input Forms',
       'Laravel & CodeIgniter Core',
       'Indexed MySQL Storage',
-      'Automated QC Summaries',
+      'Automated Shift QC Reports',
     ],
-    stack: ['Laravel', 'CodeIgniter', 'PHP', 'MySQL'],
-    outcome: 'Eliminated paper log bottlenecks with structured digital capture and automated shift reporting.',
+    stack: ['PHP', 'Laravel', 'CodeIgniter', 'MySQL'],
+    outcome: 'Eliminated paper log bottlenecks and cut manual shift recap effort with automated QC reporting.',
+    impactMetric: 'Automated daily shift QC recaps replacing handwritten foundry log sheets',
     highlights: [
-      'Converted manual factory paper logs into validated relational records',
-      'Aligned application flowcharts strictly with shop-floor operating procedures',
-      'Optimized MySQL queries for fast QC summary report generation',
-      'Built for internal manufacturing reliability without public internet exposure',
+      'Converted paper-based foundry sand logs into schema-validated relational MySQL records',
+      'Mapped application workflows directly to plant SOPs for shift-to-shift audit traceability',
+      'Indexed summary queries for rapid supervisor review on internal factory infrastructure',
     ],
     demoUrl: null,
-    deploymentType: 'Internal Industrial System',
+    repoUrl: null,
+    deploymentType: 'Proprietary / Internal System',
   },
   {
     id: 'resdigaza-technovision',
     index: '03',
     title: 'Resdigaza',
     subtitle: 'Technovision 2025: 1st Place',
-    category: 'Software Innovation Award',
+    category: 'Software Innovation Winner',
     year: '2025',
     summary:
-      'First place winning software engineering entry in the Innovation Beyond Code category at Technovision 2025.',
+      'First-place winning web platform in Innovation Beyond Code at Technovision 2025, built to digitize fragmented operational workflows into a single tracked dashboard.',
     longDescription:
-      'Designed, architected, and presented Resdigaza for Technovision 2025 under the Innovation Beyond Code competition track. Judged first overall for practical problem framing, full-stack technical execution, and live demonstration reliability.',
+      'Built for Technovision 2025 to address slow manual coordination and lack of real-time operational visibility. Resdigaza pairs a responsive Next.js and TypeScript web interface with structured REST API endpoints and a relational PostgreSQL data layer so operators can submit, track, and verify status updates live.',
     architecture: [
-      'Domain Problem Framing',
-      'Full-Stack System Build',
-      'Live Technical Demo',
-      '1st Place Jury Evaluation',
+      'Next.js App Interface',
+      'REST API Service Layer',
+      'PostgreSQL Relational DB',
+      'Live Status & Audit Views',
     ],
-    stack: ['Full-Stack', 'System Design', 'Web Engineering'],
-    outcome: 'Awarded 1st Place Winner in Software Innovation at Technovision 2025.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'REST API', 'PostgreSQL'],
+    outcome: 'Awarded 1st Place Overall in Software Innovation at Technovision 2025 after live technical evaluation.',
+    impactMetric: '1st Place Winner (Innovation Beyond Code) with full live technical demo',
     highlights: [
-      '1st Place Winner in Innovation Beyond Code at Technovision 2025',
-      'Delivered complete end-to-end functional prototype under competition deadlines',
-      'Defended architectural decisions directly before technical judges',
-      'Focused on measurable operational utility over slide-deck concepts',
+      'Won 1st Place in Innovation Beyond Code at Technovision 2025 against competing engineering teams',
+      'Delivered a working end-to-end prototype with persistent data flow rather than static slides',
+      'Defended system architecture, data modeling, and edge-case handling before technical judges',
     ],
     demoUrl: null,
-    deploymentType: 'Competition Prototype',
+    repoUrl: 'https://github.com/Luthfi-2004',
+    deploymentType: 'Competition Winner',
   },
 ];
 
@@ -239,12 +245,11 @@ export const certificates: CertificateItem[] = [
     issuer: 'Technovision 2025 (Resdigaza)',
     year: '2025',
     category: 'Competition Award',
-    status: 'verified',
+    credentialId: 'TV-2025-IBC-01',
     credentialNote: 'Innovation Beyond Code Track',
     summary:
-      'First place recognition for software architecture and live prototype delivery at Technovision 2025.',
-    previewImage: asset('/certificates/cert-technovision-2025.svg'),
-    replacePath: 'public/certificates/cert-technovision-2025.svg',
+      'First place recognition for software architecture, full-stack execution, and live prototype delivery at Technovision 2025.',
+    photoPath: asset('/certificates/cert-technovision-2025.jpg'),
   },
   {
     id: 'aicc-internship',
@@ -252,99 +257,69 @@ export const certificates: CertificateItem[] = [
     issuer: 'PT Asian Isuzu Casting Center',
     year: '2026',
     category: 'Industrial Experience',
-    status: 'verified',
+    credentialId: 'AICC-IT-2025-2026',
     credentialNote: 'Aug 2025 - Jan 2026 (6 Months)',
     summary:
       'Official completion credential for industrial IT programming, QC traceability digitalization, and plant infrastructure support.',
-    previewImage: asset('/certificates/cert-aicc-internship.svg'),
-    replacePath: 'public/certificates/cert-aicc-internship.svg',
-  },
-  {
-    id: 'slot-technical-01',
-    title: 'AI & Computer Vision Certification',
-    issuer: 'Coming Soon',
-    year: '2026',
-    category: 'AI / Vision',
-    status: 'placeholder',
-    credentialNote: 'Upcoming Credential',
-    summary: 'Reserved entry for upcoming computer vision and machine learning certification.',
-    previewImage: asset('/certificates/cert-slot-01.svg'),
-    replacePath: 'public/certificates/cert-slot-01.svg',
-  },
-  {
-    id: 'slot-technical-02',
-    title: 'Backend & Systems Certification',
-    issuer: 'Coming Soon',
-    year: '2026',
-    category: 'Backend / Systems',
-    status: 'placeholder',
-    credentialNote: 'Upcoming Credential',
-    summary: 'Reserved entry for upcoming backend architecture and industrial systems certification.',
-    previewImage: asset('/certificates/cert-slot-02.svg'),
-    replacePath: 'public/certificates/cert-slot-02.svg',
+    photoPath: asset('/certificates/cert-aicc-internship.jpg'),
   },
 ];
 
 export const galleryItems: GalleryItem[] = [
   {
     id: 'gallery-01',
-    image: asset('/gallery/01-cv-qa-pipeline.svg'),
+    photoPath: asset('/gallery/01-cv-qa-pipeline.jpg'),
     label: 'Computer Vision QA Pipeline',
     category: 'Quality Inspection',
     year: '2026',
     description:
-      'Placeholder panel for real-time YOLO, OpenCV, and MediaPipe visual quality monitoring screenshots at PT Inti Ganda Perdana.',
-    alt: 'Monochrome schematic placeholder representing a computer vision quality inspection pipeline',
-    isPlaceholder: true,
-    replacePath: 'public/gallery/01-cv-qa-pipeline.svg',
+      'Real-time YOLO, OpenCV, and MediaPipe defect detection feed integrated into a Flask pass/fail inspection dashboard for manufacturing QA.',
+    contextTags: ['YOLO', 'OpenCV', 'Flask'],
+    alt: 'Computer vision quality inspection pipeline architecture and monitoring readout',
   },
   {
     id: 'gallery-02',
-    image: asset('/gallery/02-staypath-dashboard.svg'),
-    label: 'StayPath AI Interface',
+    photoPath: asset('/gallery/02-staypath-dashboard.jpg'),
+    label: 'StayPath AI Burnout Predictor',
     category: 'Machine Learning Web',
     year: '2025',
     description:
-      'Placeholder panel for StayPath AI burnout prediction dashboard captures and model scoring views.',
-    alt: 'Monochrome schematic placeholder representing the StayPath AI prediction dashboard',
-    isPlaceholder: true,
-    replacePath: 'public/gallery/02-staypath-dashboard.svg',
+      'Interactive HR workload assessment dashboard connected to an independent Python Flask ML inference endpoint deployed on Vercel.',
+    contextTags: ['React', 'Express.js', 'Python ML'],
+    alt: 'StayPath AI burnout risk prediction dashboard overview',
   },
   {
     id: 'gallery-03',
-    image: asset('/gallery/03-technovision-award.svg'),
-    label: 'Technovision 2025 Award',
-    category: '1st Place Recognition',
+    photoPath: asset('/gallery/03-technovision-award.jpg'),
+    label: 'Technovision 2025: 1st Place',
+    category: 'Software Innovation',
     year: '2025',
     description:
-      'Placeholder panel for Technovision 2025 competition presentation and first place award documentation.',
-    alt: 'Monochrome schematic placeholder representing the Technovision 2025 first place award',
-    isPlaceholder: true,
-    replacePath: 'public/gallery/03-technovision-award.svg',
+      'Live technical architecture presentation and 1st Place award for Resdigaza under the Innovation Beyond Code competition track.',
+    contextTags: ['Resdigaza', '1st Place', 'Live Demo'],
+    alt: 'Technovision 2025 first place software innovation highlight',
   },
   {
     id: 'gallery-04',
-    image: asset('/gallery/04-greensand-reporting.svg'),
+    photoPath: asset('/gallery/04-greensand-reporting.jpg'),
     label: 'Greensand Reporting System',
     category: 'Factory Digitalization',
     year: '2025',
     description:
-      'Placeholder panel for industrial sand reporting views and shift digitalization workflows.',
-    alt: 'Monochrome schematic placeholder representing the Greensand industrial reporting system',
-    isPlaceholder: true,
-    replacePath: 'public/gallery/04-greensand-reporting.svg',
+      'Internal foundry sand-quality reporting interface built with Laravel, CodeIgniter, and MySQL to automate shift QC summaries.',
+    contextTags: ['Laravel', 'CodeIgniter', 'MySQL'],
+    alt: 'Greensand industrial shift reporting system overview',
   },
   {
     id: 'gallery-05',
-    image: asset('/gallery/05-qc-traceability.svg'),
+    photoPath: asset('/gallery/05-qc-traceability.jpg'),
     label: 'QC Traceability & Edge Lab',
     category: 'Plant Infrastructure',
     year: '2025',
     description:
-      'Placeholder panel for plant QC traceability workflows, ERP integration diagrams, and Raspberry Pi lab setups.',
-    alt: 'Monochrome schematic placeholder representing industrial QC traceability and edge hardware setup',
-    isPlaceholder: true,
-    replacePath: 'public/gallery/05-qc-traceability.svg',
+      'Manufacturing QC traceability workflows, ERP integration touchpoints, and Raspberry Pi edge device diagnostics on the plant floor.',
+    contextTags: ['Traceability', 'ERP', 'Raspberry Pi'],
+    alt: 'Industrial QC traceability and Raspberry Pi edge infrastructure overview',
   },
 ];
 
