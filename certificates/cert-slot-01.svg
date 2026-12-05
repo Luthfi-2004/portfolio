@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" fill="none">
+  <rect width="1200" height="840" fill="#070708" />
+  <rect x="44" y="44" width="1112" height="752" rx="18" stroke="#a1a1aa" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="12 10" />
+  <text x="600" y="270" text-anchor="middle" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, monospace" font-size="20" letter-spacing="4">READY-TO-FILL SLOT 01</text>
+  <text x="600" y="365" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="44">AI / Computer Vision Certificate</text>
+  <text x="600" y="438" text-anchor="middle" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="22">Drop your certificate file into public/certificates/ and update src/data/portfolio.ts</text>
+</svg>
