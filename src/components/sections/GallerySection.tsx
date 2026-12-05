@@ -1,0 +1,45 @@
+'use client';
+
+import { useMemo } from 'react';
+import AnimatedContent from '@/components/reactbits/AnimatedContent';
+import { Carousel_003, type CarouselImageItem } from '@/components/ui/Skiper49Carousel';
+import { galleryItems } from '@/data/portfolio';
+
+export default function GallerySection() {
+  const images: CarouselImageItem[] = useMemo(
+    () =>
+      galleryItems.map(item => ({
+        src: item.image,
+        alt: item.alt,
+        title: item.label,
+        subtitle: `${item.category} · ${item.year}`,
+      })),
+    []
+  );
+
+  return (
+    <section id="gallery" className="relative w-full border-t border-white/[0.09] py-20 sm:py-28">
+      <AnimatedContent distance={32} duration={0.7}>
+        <div className="mb-10 w-full px-6 sm:mb-12 sm:px-10 lg:px-16 xl:px-20">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#a1a1aa]">
+            04 / Documentation Gallery
+          </p>
+          <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Engineering Visual Log
+          </h2>
+        </div>
+
+        <div className="w-full overflow-hidden">
+          <Carousel_003
+            images={images}
+            showPagination={true}
+            showNavigation={true}
+            loop={true}
+            autoplay={false}
+            spaceBetween={16}
+          />
+        </div>
+      </AnimatedContent>
+    </section>
+  );
+}

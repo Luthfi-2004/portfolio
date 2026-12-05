@@ -1,16 +1,24 @@
-# React + Vite
+# Luthfi Rafananda Naufal | Engineering Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Next.js App Router + TypeScript + Tailwind CSS v4 monochrome portfolio focused on shipped systems, industrial engineering experience, credentials, and visual documentation.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Framework:** Next.js App Router + React 19 + TypeScript
+- **Styling:** Tailwind CSS v4 (Monochrome `#050505` Obsidian, Silver Chrome `#e4e4e7` / `#a1a1aa`, Dark Liquid Glass)
+- **Motion & Interactive UI:** GSAP, Motion (`motion/react`), React Icons (`react-icons/si`), Lucide Icons, and custom monochrome React Bits components (`LiquidChrome`, `GooeyNav`, `MagicBento`, `LogoLoop`, `RotatingText`, `AnimatedContent`, `AccordionGallery`)
 
-## React Compiler
+## Replacing Local Placeholders
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+All structured content lives in `src/data/portfolio.ts`.
 
-## Expanding the ESLint configuration
+- **Gallery Documentation Panels:** Replace the 5 files inside `public/gallery/` (`01-cv-qa-pipeline.svg` through `05-qc-traceability.svg`) with your `.jpg`, `.png`, or `.webp` photos and update `galleryItems` in `src/data/portfolio.ts`.
+- **Certificate Previews:** Drop scanned certificate images inside `public/certificates/` and update `certificates` in `src/data/portfolio.ts` (including populating the two ready-to-fill slots).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Development
+
+```bash
+npm install
+npm run dev
+npm run build
+```

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="52%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#27272a" />
+      <stop offset="55%" stop-color="#0d0d0f" />
+      <stop offset="100%" stop-color="#050505" />
+    </radialGradient>
+    <linearGradient id="chrome1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#a1a1aa" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.8" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="840" fill="url(#g1)" />
+  <circle cx="600" cy="400" r="240" stroke="url(#chrome1)" stroke-width="1.5" stroke-dasharray="8 8" />
+  <circle cx="600" cy="400" r="168" stroke="#e4e4e7" stroke-opacity="0.4" stroke-width="1.5" />
+  <circle cx="600" cy="400" r="72" stroke="#ffffff" stroke-width="2" />
+  <rect x="440" y="260" width="320" height="280" rx="14" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" />
+  <path d="M440 308V260H488M712 260H760V308M760 492V540H712M488 540H440V492" stroke="#ffffff" stroke-width="4" />
+  <line x1="210" y1="400" x2="990" y2="400" stroke="#ffffff" stroke-opacity="0.16" />
+  <line x1="600" y1="120" x2="600" y2="680" stroke="#ffffff" stroke-opacity="0.16" />
+  <text x="64" y="88" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, monospace" font-size="18" letter-spacing="2">01 / PLACEHOLDER ASSET · REPLACE IN /public/gallery/01-cv-qa-pipeline.svg</text>
+  <text x="466" y="244" fill="#e4e4e7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" letter-spacing="1.5">OPTICAL INSPECTION ROI · YOLO + OPENCV</text>
+</svg>
