@@ -78,6 +78,7 @@ export const navSections: NavSection[] = [
 export const profile = {
   initials: 'LRN.',
   name: 'Luthfi Rafananda Naufal',
+  avatar: asset('/profile.jpg'),
   roles: [
     'AI & Computer Vision Engineer',
     'Full-Stack Developer',

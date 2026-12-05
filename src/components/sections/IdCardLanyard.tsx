@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { profile } from '@/data/portfolio';
 
 const Lanyard = dynamic(() => import('@/components/reactbits/Lanyard'), {
   ssr: false,
@@ -42,7 +43,49 @@ function drawRoundedRect(
   ctx.closePath();
 }
 
-function createFrontTexture(): string {
+function drawCoverImage(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  radius: number,
+  focalY = 0.18
+) {
+  const imgRatio = img.naturalWidth / Math.max(1, img.naturalHeight);
+  const boxRatio = w / h;
+
+  let drawW = w;
+  let drawH = h;
+  let offsetX = x;
+  let offsetY = y;
+
+  if (imgRatio > boxRatio) {
+    drawH = h;
+    drawW = h * imgRatio;
+    offsetX = x - (drawW - w) / 2;
+  } else {
+    drawW = w;
+    drawH = w / imgRatio;
+    offsetY = y - (drawH - h) * focalY;
+  }
+
+  ctx.save();
+  drawRoundedRect(ctx, x, y, w, h, radius);
+  ctx.clip();
+  ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+  // Subtle dark-ice vignette at the bottom edge so the portrait blends naturally with the obsidian pass.
+  const vignette = ctx.createLinearGradient(0, y + h * 0.65, 0, y + h);
+  vignette.addColorStop(0, 'rgba(5, 8, 20, 0)');
+  vignette.addColorStop(1, 'rgba(5, 8, 20, 0.35)');
+  ctx.fillStyle = vignette;
+  ctx.fillRect(x, y, w, h);
+  ctx.restore();
+}
+
+function createFrontTexture(avatarImg: HTMLImageElement | null): string {
   const canvas = document.createElement('canvas');
   canvas.width = 720;
   canvas.height = 1040;
@@ -98,63 +141,91 @@ function createFrontTexture(): string {
   ctx.lineTo(w - 68, 206);
   ctx.stroke();
 
-  // Geometric monogram emblem.
-  const cx = 132;
-  const cy = 310;
-  ctx.strokeStyle = 'rgba(165, 216, 255, 0.55)';
+  // Profile portrait frame (or monogram fallback).
+  const photoX = 68;
+  const photoY = 228;
+  const photoW = 192;
+  const photoH = 236;
+
+  drawRoundedRect(ctx, photoX, photoY, photoW, photoH, 18);
+  ctx.fillStyle = '#0f172a';
+  ctx.fill();
+
+  if (avatarImg && avatarImg.complete && avatarImg.naturalWidth > 0) {
+    drawCoverImage(ctx, avatarImg, photoX, photoY, photoW, photoH, 18, 0.16);
+  } else {
+    const cx = photoX + photoW / 2;
+    const cy = photoY + photoH / 2;
+    ctx.strokeStyle = 'rgba(165, 216, 255, 0.55)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = '#f6f8ff';
+    ctx.font = '800 28px system-ui, -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('LRN', cx, cy + 10);
+    ctx.textAlign = 'left';
+  }
+
+  drawRoundedRect(ctx, photoX, photoY, photoW, photoH, 18);
+  ctx.strokeStyle = 'rgba(165, 216, 255, 0.48)';
   ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 56, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 42, 0, Math.PI * 2);
-  ctx.stroke();
-
-  ctx.fillStyle = '#f6f8ff';
-  ctx.font = '800 26px system-ui, -apple-system, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('LRN', cx, cy + 9);
-  ctx.textAlign = 'left';
-
+  const metaX = photoX + photoW + 28;
   ctx.fillStyle = '#a5d8ff';
-  ctx.font = '500 17px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('CLASSIFICATION', 222, 286);
+  ctx.font = '600 16px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText('CLASSIFICATION', metaX, 266);
+
   ctx.fillStyle = '#f6f8ff';
-  ctx.font = '600 22px system-ui, -apple-system, sans-serif';
-  ctx.fillText('INDUSTRIAL ENGINEERING', 222, 318);
+  ctx.font = '700 23px system-ui, -apple-system, sans-serif';
+  ctx.fillText('INDUSTRIAL', metaX, 300);
+  ctx.fillText('ENGINEERING', metaX, 330);
+
   ctx.fillStyle = '#a1a1aa';
-  ctx.font = '500 17px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('ID: LRN-CV-2026', 222, 350);
+  ctx.font = '500 16px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText('ID: LRN-CV-2026', metaX, 372);
+  ctx.fillText('KARAWANG, ID', metaX, 400);
+
+  drawRoundedRect(ctx, metaX, 420, 220, 38, 8);
+  ctx.fillStyle = 'rgba(56, 189, 248, 0.1)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(165, 216, 255, 0.3)';
+  ctx.lineWidth = 1.25;
+  ctx.stroke();
+
+  ctx.fillStyle = '#e0f2fe';
+  ctx.font = '600 15px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText('VERIFIED PROFILE', metaX + 18, 444);
 
   // Main Name typography.
   ctx.fillStyle = '#f6f8ff';
-  ctx.font = '800 56px system-ui, -apple-system, sans-serif';
-  ctx.fillText('LUTHFI', 68, 488);
-  ctx.fillText('RAFANANDA', 68, 554);
+  ctx.font = '800 54px system-ui, -apple-system, sans-serif';
+  ctx.fillText('LUTHFI', 68, 536);
+  ctx.fillText('RAFANANDA', 68, 598);
 
   ctx.fillStyle = '#a5d8ff';
-  ctx.font = '700 44px system-ui, -apple-system, sans-serif';
-  ctx.fillText('NAUFAL', 68, 612);
+  ctx.font = '700 40px system-ui, -apple-system, sans-serif';
+  ctx.fillText('NAUFAL', 68, 650);
 
   ctx.strokeStyle = 'rgba(165, 216, 255, 0.24)';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(68, 650);
-  ctx.lineTo(w - 68, 650);
+  ctx.moveTo(68, 680);
+  ctx.lineTo(w - 68, 680);
   ctx.stroke();
 
   ctx.fillStyle = '#f6f8ff';
   ctx.font = '600 24px system-ui, -apple-system, sans-serif';
-  ctx.fillText('AI & Computer Vision', 68, 696);
+  ctx.fillText('AI & Computer Vision', 68, 722);
   ctx.fillStyle = '#a5d8ff';
-  ctx.font = '500 22px system-ui, -apple-system, sans-serif';
-  ctx.fillText('Full-Stack Engineer · Industrial Digitalizer', 68, 732);
+  ctx.font = '500 21px system-ui, -apple-system, sans-serif';
+  ctx.fillText('Full-Stack Engineer · Industrial Digitalizer', 68, 756);
 
   // Technical readout box.
-  drawRoundedRect(ctx, 68, 774, w - 136, 92, 12);
+  drawRoundedRect(ctx, 68, 788, w - 136, 86, 12);
   ctx.fillStyle = 'rgba(56, 189, 248, 0.08)';
   ctx.fill();
   ctx.strokeStyle = 'rgba(165, 216, 255, 0.24)';
@@ -162,11 +233,11 @@ function createFrontTexture(): string {
   ctx.stroke();
 
   ctx.fillStyle = '#f6f8ff';
-  ctx.font = '700 28px system-ui, -apple-system, sans-serif';
-  ctx.fillText('70% ERROR REDUCED', 92, 816);
+  ctx.font = '700 26px system-ui, -apple-system, sans-serif';
+  ctx.fillText('70% ERROR REDUCED', 92, 826);
   ctx.fillStyle = '#a5d8ff';
-  ctx.font = '500 17px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('QA AUTOMATION · MANUFACTURING TRACEABILITY', 92, 846);
+  ctx.font = '500 16px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText('QA AUTOMATION · MANUFACTURING TRACEABILITY', 92, 854);
 
   // Bottom badge.
   drawRoundedRect(ctx, 68, 898, w - 136, 68, 12);
@@ -339,14 +410,27 @@ export default function IdCardLanyard({
   const [textures, setTextures] = useState<CardTextures | null>(null);
 
   useEffect(() => {
-    const id = requestAnimationFrame(() => {
+    let cancelled = false;
+
+    const buildTextures = (avatarImg: HTMLImageElement | null) => {
+      if (cancelled) return;
       setTextures({
-        front: createFrontTexture(),
+        front: createFrontTexture(avatarImg),
         back: createBackTexture(),
         strap: createStrapTexture(),
       });
-    });
-    return () => cancelAnimationFrame(id);
+    };
+
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.decoding = 'async';
+    img.onload = () => buildTextures(img);
+    img.onerror = () => buildTextures(null);
+    img.src = profile.avatar;
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   if (!textures) return null;
