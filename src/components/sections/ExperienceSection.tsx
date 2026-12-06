@@ -4,7 +4,9 @@ import { useMemo, type ReactNode } from 'react';
 import { Server } from 'lucide-react';
 import {
   SiPython,
+  SiPytorch,
   SiOpencv,
+  SiDocker,
   SiFlask,
   SiPhp,
   SiLaravel,
@@ -14,7 +16,6 @@ import {
   SiMysql,
   SiPostgresql,
   SiYolo,
-  SiMediapipe,
   SiRaspberrypi,
   SiCodeigniter,
   SiExpress,
@@ -25,9 +26,10 @@ import { experiences } from '@/data/portfolio';
 
 const STACK_ICON_MAP: Record<string, ReactNode> = {
   Python: <SiPython />,
+  PyTorch: <SiPytorch />,
   YOLO: <SiYolo />,
   OpenCV: <SiOpencv />,
-  MediaPipe: <SiMediapipe />,
+  Docker: <SiDocker />,
   Flask: <SiFlask />,
   PHP: <SiPhp />,
   Laravel: <SiLaravel />,
@@ -96,7 +98,9 @@ export default function ExperienceSection() {
   const stackLogos: LogoItem[] = useMemo(
     () => [
       { node: <SiPython />, title: 'Python' },
+      { node: <SiPytorch />, title: 'PyTorch' },
       { node: <SiOpencv />, title: 'OpenCV' },
+      { node: <SiDocker />, title: 'Docker' },
       { node: <SiFlask />, title: 'Flask' },
       { node: <SiPhp />, title: 'PHP' },
       { node: <SiLaravel />, title: 'Laravel' },
