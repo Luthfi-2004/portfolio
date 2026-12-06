@@ -116,64 +116,97 @@ function createFrontTexture(avatarImg: HTMLImageElement | null): string {
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  // Centered portrait photo.
-  const photoW = 360;
-  const photoH = 440;
-  const photoX = (w - photoW) / 2;
-  const photoY = 176;
+  // Subtle header line.
+  ctx.fillStyle = '#f6f8ff';
+  ctx.font = '800 22px system-ui, -apple-system, sans-serif';
+  ctx.fillText('LRN.', 68, 168);
 
-  drawRoundedRect(ctx, photoX, photoY, photoW, photoH, 24);
+  ctx.fillStyle = '#a5d8ff';
+  ctx.font = '600 18px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText('2026', w - 68, 168);
+  ctx.textAlign = 'left';
+
+  // Centered portrait photo.
+  const photoW = 310;
+  const photoH = 378;
+  const photoX = (w - photoW) / 2;
+  const photoY = 200;
+
+  drawRoundedRect(ctx, photoX, photoY, photoW, photoH, 22);
   ctx.fillStyle = '#0f172a';
   ctx.fill();
 
   if (avatarImg && avatarImg.complete && avatarImg.naturalWidth > 0) {
-    drawCoverImage(ctx, avatarImg, photoX, photoY, photoW, photoH, 24, 0.15);
+    drawCoverImage(ctx, avatarImg, photoX, photoY, photoW, photoH, 22, 0.16);
   } else {
     const cx = w / 2;
     const cy = photoY + photoH / 2;
     ctx.strokeStyle = 'rgba(165, 216, 255, 0.45)';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(cx, cy, 72, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 68, 0, Math.PI * 2);
     ctx.stroke();
 
     ctx.fillStyle = '#f6f8ff';
-    ctx.font = '800 36px system-ui, -apple-system, sans-serif';
+    ctx.font = '800 34px system-ui, -apple-system, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('LRN', cx, cy + 12);
   }
 
-  drawRoundedRect(ctx, photoX, photoY, photoW, photoH, 24);
+  drawRoundedRect(ctx, photoX, photoY, photoW, photoH, 22);
   ctx.strokeStyle = 'rgba(165, 216, 255, 0.42)';
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  // Name & role — clean, standard ID card layout.
+  // Name & role.
   ctx.textAlign = 'center';
 
   ctx.fillStyle = '#f6f8ff';
-  ctx.font = '800 44px system-ui, -apple-system, sans-serif';
-  ctx.fillText('Luthfi Rafananda', w / 2, 704);
+  ctx.font = '800 42px system-ui, -apple-system, sans-serif';
+  ctx.fillText('Luthfi Rafananda', w / 2, 646);
 
   ctx.fillStyle = '#e4e4e7';
-  ctx.font = '700 34px system-ui, -apple-system, sans-serif';
-  ctx.fillText('Naufal', w / 2, 752);
-
-  ctx.strokeStyle = 'rgba(165, 216, 255, 0.22)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(w / 2 - 140, 792);
-  ctx.lineTo(w / 2 + 140, 792);
-  ctx.stroke();
+  ctx.font = '700 32px system-ui, -apple-system, sans-serif';
+  ctx.fillText('Naufal', w / 2, 690);
 
   ctx.fillStyle = '#a5d8ff';
-  ctx.font = '600 24px system-ui, -apple-system, sans-serif';
-  ctx.fillText('AI & Full-Stack Engineer', w / 2, 842);
+  ctx.font = '600 22px system-ui, -apple-system, sans-serif';
+  ctx.fillText('AI & Full-Stack Engineer', w / 2, 738);
+
+  // Clean 2-column info bar.
+  ctx.textAlign = 'left';
+  const boxY = 776;
+  const boxH = 112;
+  drawRoundedRect(ctx, 68, boxY, w - 136, boxH, 14);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(165, 216, 255, 0.2)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Vertical divider inside info bar.
+  ctx.strokeStyle = 'rgba(165, 216, 255, 0.16)';
+  ctx.beginPath();
+  ctx.moveTo(w / 2, boxY + 20);
+  ctx.lineTo(w / 2, boxY + boxH - 20);
+  ctx.stroke();
 
   ctx.fillStyle = '#a1a1aa';
-  ctx.font = '500 18px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('Karawang, Indonesia', w / 2, 924);
+  ctx.font = '600 14px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText('FOCUS', 96, boxY + 42);
+  ctx.fillText('LOCATION', w / 2 + 28, boxY + 42);
 
+  ctx.fillStyle = '#f6f8ff';
+  ctx.font = '600 20px system-ui, -apple-system, sans-serif';
+  ctx.fillText('CV · ML · Web', 96, boxY + 78);
+  ctx.fillText('Karawang, ID', w / 2 + 28, boxY + 78);
+
+  // Footer handle.
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#a1a1aa';
+  ctx.font = '500 17px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText('github.com/Luthfi-2004', w / 2, 946);
   ctx.textAlign = 'left';
 
   return canvas.toDataURL('image/png');

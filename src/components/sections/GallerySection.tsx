@@ -2,6 +2,7 @@
 
 import { useMemo } from 'react';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
+import BlurText from '@/components/reactbits/BlurText';
 import { Carousel_003, type CarouselImageItem } from '@/components/ui/Skiper49Carousel';
 import { galleryItems } from '@/data/portfolio';
 
@@ -26,9 +27,18 @@ export default function GallerySection() {
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#a1a1aa]">
             Documentation Gallery
           </p>
-          <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Engineering Visual Log
-          </h2>
+          <BlurText
+            as="h2"
+            text="Engineering Visual Log"
+            effect="blur"
+            animateBy="words"
+            direction="top"
+            delay={90}
+            stepDuration={0.32}
+            blur={8}
+            distance={24}
+            className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl"
+          />
         </div>
 
         <div className="w-full overflow-hidden">

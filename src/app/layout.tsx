@@ -24,12 +24,15 @@ const ibmMono = IBM_Plex_Mono({
   display: 'swap',
 });
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 export const metadata: Metadata = {
   title: 'Luthfi Rafananda Naufal | AI & Computer Vision Engineer',
   description:
     'Engineering portfolio of Luthfi Rafananda Naufal: computer vision QA pipelines, machine learning web applications, and industrial digitalization systems.',
   icons: {
-    icon: '/favicon.svg',
+    icon: [{ url: `${BASE_PATH}/favicon.svg`, type: 'image/svg+xml' }],
+    shortcut: `${BASE_PATH}/favicon.svg`,
   },
 };
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useCallback, useMemo, useRef } from 'react';
-import { Download, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import GooeyNav from '@/components/reactbits/GooeyNav';
 import { navSections, profile } from '@/data/portfolio';
 
@@ -112,7 +112,7 @@ export default function Navbar() {
           </a>
 
           <div
-            className={`hidden shrink-0 items-center gap-3 whitespace-nowrap md:flex ${
+            className={`hidden shrink-0 whitespace-nowrap md:block ${
               isScrolled ? '' : 'drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]'
             }`}
           >
@@ -135,14 +135,6 @@ export default function Navbar() {
                   : ({ '--gn-muted': '#ffffff' } as React.CSSProperties)
               }
             />
-            <a
-              href={profile.cvUrl}
-              download
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.08] px-3.5 py-1.5 font-mono text-xs font-medium text-white transition-colors hover:border-white/50 hover:bg-white hover:text-[#050505]"
-            >
-              <Download size={13} aria-hidden="true" />
-              <span>CV</span>
-            </a>
           </div>
 
           <button
@@ -191,17 +183,6 @@ export default function Navbar() {
                   </li>
                 );
               })}
-              <li className="mt-1 border-t border-white/10 pt-2">
-                <a
-                  href={profile.cvUrl}
-                  download
-                  onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-[#050505] transition-colors hover:bg-[#e4e4e7]"
-                >
-                  <Download size={16} aria-hidden="true" />
-                  <span>Download CV (PDF)</span>
-                </a>
-              </li>
             </ul>
           </div>
         </div>

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ExternalLink, Layers, Lock, TrendingUp, X } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa6';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
+import BlurText from '@/components/reactbits/BlurText';
 import MagicBento, { type MagicBentoItem } from '@/components/reactbits/MagicBento';
 import { projects, type ProjectItem } from '@/data/portfolio';
 
@@ -146,9 +147,18 @@ export default function ProjectsSection() {
           <div className="mb-10 flex flex-col gap-4 sm:mb-12 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#a1a1aa]">Selected Projects</p>
-              <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Systems Built &amp; Shipped
-              </h2>
+              <BlurText
+                as="h2"
+                text="Systems Built & Shipped"
+                effect="blur"
+                animateBy="words"
+                direction="top"
+                delay={90}
+                stepDuration={0.32}
+                blur={8}
+                distance={24}
+                className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl"
+              />
             </div>
             <p className="max-w-lg text-sm leading-relaxed text-[#a1a1aa]">
               Three core works spanning predictive HR machine learning, shop-floor factory digitalization, and

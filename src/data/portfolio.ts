@@ -43,12 +43,16 @@ export interface CertificateItem {
   title: string;
   issuer: string;
   year: string;
+  issuedDate: string;
+  validUntil?: string;
   category: string;
   credentialId: string;
   credentialNote: string;
   summary: string;
-  /** Drop a real .jpg/.png into public/certificates/ to automatically render it in preview. */
-  photoPath: string;
+  credlyBadgeId?: string;
+  verifyUrl?: string;
+  /** Optional real certificate photo path in public/certificates/ for non-Credly awards. */
+  photoPath?: string;
 }
 
 export interface GalleryItem {
@@ -81,7 +85,6 @@ export const profile = {
   initials: 'LRN.',
   name: 'Luthfi Rafananda Naufal',
   avatar: asset('/profile.jpg'),
-  cvUrl: asset('/cv-luthfi-rafananda.pdf'),
   roles: [
     'AI & Computer Vision Engineer',
     'Full-Stack Developer',
@@ -240,28 +243,46 @@ export const experiences: ExperienceItem[] = [
 
 export const certificates: CertificateItem[] = [
   {
+    id: 'aws-ai-practitioner',
+    title: 'AWS Certified AI Practitioner',
+    issuer: 'Amazon Web Services (AWS)',
+    year: '2026',
+    issuedDate: 'November 22, 2026',
+    validUntil: 'November 22, 2029',
+    category: 'Cloud & AI Certification',
+    credentialId: '9b9a3ee3341e4d31a58aa384c6768417',
+    credentialNote: 'Valid until Nov 22, 2029',
+    summary:
+      'Validated foundational expertise in AI, machine learning, generative AI concepts, and responsible deployment on AWS.',
+    credlyBadgeId: '3cc92ad0-47e5-4e2a-baef-bab9c56f08f3',
+    verifyUrl: 'https://www.credly.com/badges/3cc92ad0-47e5-4e2a-baef-bab9c56f08f3/public_url',
+  },
+  {
+    id: 'linux-foundation-lfs158',
+    title: 'Introduction to Kubernetes (LFS158)',
+    issuer: 'The Linux Foundation',
+    year: '2026',
+    issuedDate: 'October 21, 2026',
+    category: 'Cloud Native & DevOps',
+    credentialId: 'LF-dwd5jsugcl',
+    credentialNote: 'Issued Oct 21, 2026',
+    summary:
+      'Completed official Linux Foundation training covering Kubernetes architecture, container orchestration, workloads, and cluster operations.',
+    credlyBadgeId: '17c362a5-a497-4362-9ff2-5c2fe14c75ab',
+    verifyUrl: 'https://www.credly.com/badges/17c362a5-a497-4362-9ff2-5c2fe14c75ab/public_url',
+  },
+  {
     id: 'technovision-2025',
     title: '1st Winner Software Innovation',
     issuer: 'Technovision 2025 (Resdigaza)',
     year: '2025',
+    issuedDate: '2025',
     category: 'Competition Award',
     credentialId: 'TV-2025-IBC-01',
     credentialNote: 'Innovation Beyond Code Track',
     summary:
       'First place recognition for software architecture, full-stack execution, and live prototype delivery at Technovision 2025.',
     photoPath: asset('/certificates/cert-technovision-2025.jpg'),
-  },
-  {
-    id: 'aicc-internship',
-    title: 'Industrial IT Internship',
-    issuer: 'PT Asian Isuzu Casting Center',
-    year: '2026',
-    category: 'Industrial Experience',
-    credentialId: 'AICC-IT-2025-2026',
-    credentialNote: 'Aug 2025 - Jan 2026 (6 Months)',
-    summary:
-      'Official completion credential for industrial IT programming, QC traceability digitalization, and plant infrastructure support.',
-    photoPath: asset('/certificates/cert-aicc-internship.jpg'),
   },
 ];
 

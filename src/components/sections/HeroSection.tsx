@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { ArrowDownRight, Download, Mail } from 'lucide-react';
+import { ArrowDownRight } from 'lucide-react';
 import RotatingText from '@/components/reactbits/RotatingText';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
 import IdCardLanyard from '@/components/sections/IdCardLanyard';
@@ -118,25 +118,10 @@ export default function HeroSection() {
                 <div className="pointer-events-auto mt-8 flex flex-wrap items-center gap-3">
                   <a
                     href="#projects"
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#f6f8ff] px-5 py-3 text-sm font-semibold text-[#050814] transition-colors hover:bg-[#a5d8ff]"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#f6f8ff] px-6 py-3 text-sm font-semibold text-[#050814] transition-colors hover:bg-[#a5d8ff]"
                   >
                     <span>Selected Projects</span>
                     <ArrowDownRight size={17} aria-hidden="true" />
-                  </a>
-                  <a
-                    href={profile.cvUrl}
-                    download
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#a5d8ff]/40 bg-[#050814]/82 px-5 py-3 text-sm font-medium text-[#f6f8ff] transition-colors hover:border-[#38bdf8] hover:bg-[#0d152b]"
-                  >
-                    <Download size={16} aria-hidden="true" />
-                    <span>Download CV</span>
-                  </a>
-                  <a
-                    href="#contact"
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-medium text-[#e4e4e7] transition-colors hover:border-white/45 hover:bg-white/[0.1] hover:text-white"
-                  >
-                    <Mail size={16} aria-hidden="true" />
-                    <span>Contact / Hire Me</span>
                   </a>
                 </div>
               </div>

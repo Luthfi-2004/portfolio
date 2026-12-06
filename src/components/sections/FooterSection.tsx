@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ArrowUp, Check, Copy, ExternalLink, Mail } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa6';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
+import BlurText from '@/components/reactbits/BlurText';
 import { contact, profile } from '@/data/portfolio';
 
 export default function FooterSection() {
@@ -39,9 +40,19 @@ export default function FooterSection() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#a1a1aa]">Contact</p>
-              <h2 className="font-display mt-3 text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
-                Direct Engineering Inquiries
-              </h2>
+              <BlurText
+                as="h2"
+                text="Direct Engineering Inquiries"
+                effect="blur"
+                animateBy="words"
+                direction="top"
+                delay={90}
+                stepDuration={0.34}
+                blur={8}
+                distance={24}
+                focusOnHover={true}
+                className="font-display mt-3 text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl"
+              />
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#a1a1aa] sm:text-base">
                 Open to technical collaborations in computer vision quality assurance, machine learning APIs, and
                 industrial web digitalization.
