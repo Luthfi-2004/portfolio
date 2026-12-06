@@ -101,7 +101,7 @@ export default function FooterSection() {
               <span className="font-display text-sm font-extrabold text-white">{profile.initials}</span>
               <span className="h-3.5 w-px bg-white/20" aria-hidden="true" />
               <p className="m-0 font-mono text-xs text-[#a1a1aa]">
-                2026 {profile.name}. Built with Next.js &amp; TypeScript.
+                © 2026 {profile.name}
               </p>
             </div>
 
