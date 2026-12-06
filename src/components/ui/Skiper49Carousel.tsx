@@ -55,7 +55,7 @@ function GallerySlideCard({ image }: { image: CarouselImageItem }) {
 
         <div className="relative z-10 flex items-center justify-between gap-3">
           {image.subtitle && (
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#a5d8ff]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#e4e4e7]">
               {image.subtitle}
             </span>
           )}
@@ -101,9 +101,9 @@ function GallerySlideCard({ image }: { image: CarouselImageItem }) {
         onError={() => setHasError(true)}
       />
       {(image.title || image.subtitle || image.description) && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050505]/95 via-[#050505]/70 to-transparent px-5 pt-14 pb-4">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050505] via-[#050505]/85 to-transparent px-5 pt-16 pb-4">
           {image.subtitle && (
-            <p className="m-0 font-mono text-[11px] uppercase tracking-[0.12em] text-[#a5d8ff]">
+            <p className="m-0 font-mono text-[11px] uppercase tracking-[0.12em] text-[#e4e4e7]">
               {image.subtitle}
             </p>
           )}

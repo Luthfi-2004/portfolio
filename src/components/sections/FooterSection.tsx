@@ -13,10 +13,9 @@ export default function FooterSection() {
         <AnimatedContent distance={24} duration={0.65} threshold={0.02}>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#a1a1aa]">Contact</p>
               <BlurText
                 as="h2"
-                text="Direct Engineering Inquiries"
+                text="Contact"
                 effect="blur"
                 animateBy="words"
                 direction="top"
@@ -25,7 +24,7 @@ export default function FooterSection() {
                 blur={8}
                 distance={24}
                 focusOnHover={true}
-                className="font-display mt-3 text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl"
+                className="font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl"
               />
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#a1a1aa] sm:text-base">
                 Open to technical collaborations in computer vision quality assurance, machine learning APIs, and

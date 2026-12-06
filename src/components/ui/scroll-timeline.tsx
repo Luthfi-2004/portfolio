@@ -94,7 +94,7 @@ export function ScrollTimeline({
   holdRatio = 0.32,
   endHoldVh = 70,
   rotationAmount = 82,
-  yearSize = 'clamp(5.5rem, 18vw, 19rem)',
+  yearSize = 'clamp(4rem, 16vw, 19rem)',
   easing = 'easeInOutCubic',
   sectionLabel,
   ariaLabel = 'Experience timeline',
@@ -334,7 +334,7 @@ export function ScrollTimeline({
               )}
 
               {/* Upper-right editorial details block */}
-              <div className="absolute top-22 right-6 left-6 z-10 sm:top-28 sm:right-10 sm:left-auto sm:w-[min(36rem,50vw)] lg:right-16 xl:right-20">
+              <div className="absolute top-20 right-6 left-6 z-10 max-h-[calc(100svh-10.5rem)] overflow-y-auto pr-1 sm:top-28 sm:right-10 sm:left-auto sm:max-h-none sm:w-[min(36rem,50vw)] sm:overflow-visible sm:pr-0 lg:right-16 xl:right-20">
                 {sectionLabel && (
                   <p className="font-mono text-[11px] uppercase tracking-[0.14em] sm:hidden" style={{ color: muted }}>
                     {sectionLabel}
@@ -342,14 +342,14 @@ export function ScrollTimeline({
                 )}
 
                 {item.title && (
-                  <h3 className="font-display mt-2 text-2xl font-bold tracking-tight sm:mt-0 sm:text-3xl lg:text-4xl">
+                  <h3 className="font-display mt-1.5 text-xl font-bold tracking-tight sm:mt-0 sm:text-3xl lg:text-4xl">
                     {item.title}
                   </h3>
                 )}
 
                 {item.subtitle && (
                   <p
-                    className="mt-1.5 font-mono text-xs uppercase tracking-[0.1em] sm:text-[13px]"
+                    className="mt-1 font-mono text-[11px] uppercase tracking-[0.1em] sm:mt-1.5 sm:text-[13px]"
                     style={{ color: muted }}
                   >
                     {item.subtitle}
@@ -357,17 +357,17 @@ export function ScrollTimeline({
                 )}
 
                 {item.meta && (
-                  <p className="mt-2 font-mono text-xs" style={{ color: muted }}>
+                  <p className="mt-1.5 font-mono text-[11px] sm:mt-2 sm:text-xs" style={{ color: muted }}>
                     {item.meta}
                   </p>
                 )}
 
                 {item.description && (
-                  <p className="mt-4 text-sm leading-relaxed sm:text-[15px]">{item.description}</p>
+                  <p className="mt-3 text-xs leading-relaxed sm:mt-4 sm:text-[15px]">{item.description}</p>
                 )}
 
                 {item.points && item.points.length > 0 && (
-                  <ul className="mt-3.5 space-y-2 pl-4 text-xs leading-relaxed sm:text-sm">
+                  <ul className="mt-3 space-y-1.5 pl-4 text-xs leading-relaxed sm:mt-3.5 sm:space-y-2 sm:text-sm">
                     {item.points.map(point => (
                       <li key={point}>{point}</li>
                     ))}
@@ -376,7 +376,7 @@ export function ScrollTimeline({
 
                 {item.stack && item.stack.length > 0 && (
                   <ul
-                    className="m-0 mt-4 flex list-none flex-wrap gap-2 p-0 sm:mt-5"
+                    className="m-0 mt-3.5 flex list-none flex-wrap gap-1.5 p-0 sm:mt-5 sm:gap-2"
                     aria-label={item.title ? `Technologies used for ${item.title}` : 'Technologies used'}
                   >
                     {item.stack.map(entry => {
@@ -388,7 +388,7 @@ export function ScrollTimeline({
                           title={label}
                           className={cn(
                             'group relative inline-flex items-center justify-center rounded-lg border transition-transform duration-200 hover:scale-105',
-                            icon ? 'h-10 w-10 text-[19px]' : 'px-2.5 py-1 font-mono text-[11px]'
+                            icon ? 'h-9 w-9 text-[17px] sm:h-10 sm:w-10 sm:text-[19px]' : 'px-2.5 py-1 font-mono text-[11px]'
                           )}
                           style={{ borderColor: border, backgroundColor: pillBg }}
                         >

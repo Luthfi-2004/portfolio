@@ -51,8 +51,22 @@ export interface CertificateItem {
   summary: string;
   credlyBadgeId?: string;
   verifyUrl?: string;
-  /** Optional real certificate photo path in public/certificates/ for non-Credly awards. */
+  /** Optional real certificate preview image in public/certificates/. */
   photoPath?: string;
+  /** Optional official certificate PDF in public/certificates/. */
+  pdfUrl?: string;
+  /** Optional graduation letter PDF in public/certificates/. */
+  letterUrl?: string;
+}
+
+export interface AdditionalCertificateItem {
+  id: string;
+  title: string;
+  issuer: string;
+  category: string;
+  image?: string;
+  credentialId?: string;
+  verifyUrl?: string;
 }
 
 export interface GalleryItem {
@@ -131,37 +145,38 @@ export const projects: ProjectItem[] = [
       'Deployed live on Vercel for immediate interactive testing by stakeholders',
     ],
     demoUrl: 'https://staypath-ai-project.vercel.app/',
-    repoUrl: 'https://github.com/Luthfi-2004',
+    repoUrl: 'https://github.com/Luthfi-2004/staypath-ai-project',
     deploymentType: 'Live Deployment',
   },
   {
-    id: 'greensand-reporting',
+    id: 'bilbul-interactive',
     index: '02',
-    title: 'Greensand Reporting App',
-    subtitle: 'Manufacturing Floor Digitalization',
-    category: 'Industrial Web System',
-    year: '2025',
+    title: 'BilBul',
+    subtitle: 'Interactive Integer Learning LMS',
+    category: 'EdTech & Full-Stack Web',
+    year: '2026',
     summary:
-      'Shop-floor operational reporting system built with Laravel, CodeIgniter, and MySQL to replace handwritten sand-quality logs with validated real-time database capture.',
+      'Interactive math learning platform for mixed integer operations (KABATAKU) with a real-time Teacher Admin Dashboard, dynamic CMS, and 8-step gamified student flow.',
     longDescription:
-      'Manual paper greensand logs on casting lines caused transcription errors and delayed shift handovers. Engineered an internal web reporting system aligned with factory SOPs that validates sand quality parameters at entry and compiles indexed MySQL shift summaries automatically for QC supervisors.',
+      'Built to make Grade 7 integer arithmetic (KABATAKU) structured and measurable for both teachers and students. BilBul separates a Teacher Admin Dashboard (student account provisioning, live real-time progress table, dynamic Question Bank and Material CMS, plus 1-click Excel report export) from a guided 8-step Student Journey featuring an interactive simulator, pre/post diagnostics, and 7 achievement badges.',
     architecture: [
-      'Shop-Floor Input Forms',
-      'Laravel & CodeIgniter Core',
-      'Indexed MySQL Storage',
-      'Automated Shift QC Reports',
+      'Role-Based Auth (Guru & Siswa)',
+      'Dynamic Question & Material CMS',
+      'Live Real-Time Progress Sync',
+      'One-Click Excel (.xlsx) Export',
     ],
-    stack: ['PHP', 'Laravel', 'CodeIgniter', 'MySQL'],
-    outcome: 'Eliminated paper log bottlenecks and cut manual shift recap effort with automated QC reporting.',
-    impactMetric: 'Automated daily shift QC recaps replacing handwritten foundry log sheets',
+    stack: ['JavaScript', 'Tailwind CSS', 'PostgreSQL', 'Real-Time Sync', 'Excel Export'],
+    outcome: 'Live EdTech deployment enabling instant score tracking, custom CMS editing, and automated Excel grade reports.',
+    impactMetric: 'Real-time student progress tracking with 8-step guided learning and 1-click Excel export',
     highlights: [
-      'Converted paper-based foundry sand logs into schema-validated relational MySQL records',
-      'Mapped application workflows directly to plant SOPs for shift-to-shift audit traceability',
-      'Indexed summary queries for rapid supervisor review on internal factory infrastructure',
+      'Teacher Admin Dashboard with live real-time mastery tracking comparing pre-test vs final quiz scores',
+      'Built-in CMS for managing dynamic question banks, lesson materials, and teacher-provisioned student accounts',
+      'Guided 8-step student learning path with interactive simulator and 7 collectible achievement badges',
+      'One-click Excel (.xlsx) grade report export deployed live on Vercel',
     ],
-    demoUrl: null,
-    repoUrl: null,
-    deploymentType: 'Proprietary / Internal System',
+    demoUrl: 'https://bilangan-bulat-interaktif.vercel.app/',
+    repoUrl: 'https://github.com/Luthfi-2004/bilangan-bulat-interaktif',
+    deploymentType: 'Live Deployment',
   },
   {
     id: 'resdigaza-technovision',
@@ -272,6 +287,21 @@ export const certificates: CertificateItem[] = [
     verifyUrl: 'https://www.credly.com/badges/17c362a5-a497-4362-9ff2-5c2fe14c75ab/public_url',
   },
   {
+    id: 'coding-camp-dbs-2026',
+    title: 'Coding Camp 2026: Full-Stack Web Developer',
+    issuer: 'DBS Foundation · Dicoding Indonesia',
+    year: '2026',
+    issuedDate: 'July 2026',
+    category: 'Intensive Program',
+    credentialId: 'CFCC349D6Y2410',
+    credentialNote: 'Coding Camp powered by DBS Foundation',
+    summary:
+      'Completed intensive Full-Stack Web Developer program covering modern React front-end architecture, JavaScript back-end APIs, and production deployment.',
+    photoPath: asset('/certificates/coding-camp-2026-certificate.jpg'),
+    pdfUrl: asset('/certificates/coding-camp-2026-certificate.pdf'),
+    letterUrl: asset('/certificates/coding-camp-2026-graduation-letter.pdf'),
+  },
+  {
     id: 'technovision-2025',
     title: '1st Winner Software Innovation',
     issuer: 'Technovision 2025 (Resdigaza)',
@@ -286,7 +316,175 @@ export const certificates: CertificateItem[] = [
   },
 ];
 
+export const additionalCertificates: AdditionalCertificateItem[] = [
+  {
+    id: 'dicoding-backend-fundamental',
+    title: 'Belajar Fundamental Back-End dengan JavaScript',
+    issuer: 'Dicoding Indonesia',
+    category: 'Back-End',
+    image: asset('/certificates/dicoding-1OP8RE2DLZQK.jpg'),
+    credentialId: '1OP8RE2DLZQK',
+    verifyUrl: 'https://www.dicoding.com/certificates/1OP8RE2DLZQK',
+  },
+  {
+    id: 'dicoding-backend-pemula',
+    title: 'Belajar Back-End Pemula dengan JavaScript',
+    issuer: 'Dicoding Indonesia',
+    category: 'Back-End',
+    image: asset('/certificates/dicoding-53XE1OOGVZRN.jpg'),
+    credentialId: '53XE1OOGVZRN',
+    verifyUrl: 'https://www.dicoding.com/certificates/53XE1OOGVZRN',
+  },
+  {
+    id: 'dicoding-react-fundamental',
+    title: 'Belajar Fundamental Aplikasi Web dengan React',
+    issuer: 'Dicoding Indonesia',
+    category: 'Front-End',
+    image: asset('/certificates/dicoding-6RPN76NG9X2M.jpg'),
+    credentialId: '6RPN76NG9X2M',
+    verifyUrl: 'https://www.dicoding.com/certificates/6RPN76NG9X2M',
+  },
+  {
+    id: 'dicoding-react-app',
+    title: 'Belajar Membuat Aplikasi Web dengan React',
+    issuer: 'Dicoding Indonesia',
+    category: 'Front-End',
+    image: asset('/certificates/dicoding-RVZK06J4QZD5.jpg'),
+    credentialId: 'RVZK06J4QZD5',
+    verifyUrl: 'https://www.dicoding.com/certificates/RVZK06J4QZD5',
+  },
+  {
+    id: 'dicoding-frontend-pemula',
+    title: 'Belajar Membuat Front-End Web untuk Pemula',
+    issuer: 'Dicoding Indonesia',
+    category: 'Front-End',
+    image: asset('/certificates/dicoding-KEXLQGVK0PG2.jpg'),
+    credentialId: 'KEXLQGVK0PG2',
+    verifyUrl: 'https://www.dicoding.com/certificates/KEXLQGVK0PG2',
+  },
+  {
+    id: 'dicoding-aws-cloud-genai',
+    title: 'Belajar Dasar Cloud dan Gen AI di AWS',
+    issuer: 'Dicoding Indonesia',
+    category: 'AI & Cloud',
+    image: asset('/certificates/dicoding-KEXLQEW30PG2.jpg'),
+    credentialId: 'KEXLQEW30PG2',
+    verifyUrl: 'https://www.dicoding.com/certificates/KEXLQEW30PG2',
+  },
+  {
+    id: 'dicoding-data-science-fabric',
+    title: 'Belajar Penerapan Data Science dengan Microsoft Fabric',
+    issuer: 'Dicoding Indonesia',
+    category: 'Data Science',
+    image: asset('/certificates/dicoding-2VX35GQ2JPYQ.jpg'),
+    credentialId: '2VX35GQ2JPYQ',
+    verifyUrl: 'https://www.dicoding.com/certificates/2VX35GQ2JPYQ',
+  },
+  {
+    id: 'huawei-overview-ai',
+    title: 'Overview of AI (Indonesian)',
+    issuer: 'Huawei',
+    category: 'AI & Cloud',
+  },
+  {
+    id: 'dicoding-dasar-ai',
+    title: 'Belajar Dasar AI',
+    issuer: 'Dicoding Indonesia',
+    category: 'AI & Cloud',
+    image: asset('/certificates/dicoding-RVZKGRW4OXD5.jpg'),
+    credentialId: 'RVZKGRW4OXD5',
+    verifyUrl: 'https://www.dicoding.com/certificates/RVZKGRW4OXD5',
+  },
+  {
+    id: 'dicoding-dasar-js',
+    title: 'Belajar Dasar Pemrograman JavaScript',
+    issuer: 'Dicoding Indonesia',
+    category: 'Web & Core',
+    image: asset('/certificates/dicoding-2VX301MEJXYQ.jpg'),
+    credentialId: '2VX301MEJXYQ',
+    verifyUrl: 'https://www.dicoding.com/certificates/2VX301MEJXYQ',
+  },
+  {
+    id: 'dicoding-dasar-web-1',
+    title: 'Belajar Dasar Pemrograman Web',
+    issuer: 'Dicoding Indonesia',
+    category: 'Web & Core',
+    image: asset('/certificates/dicoding-2VX301O83XYQ.jpg'),
+    credentialId: '2VX301O83XYQ',
+    verifyUrl: 'https://www.dicoding.com/certificates/2VX301O83XYQ',
+  },
+  {
+    id: 'dicoding-logic-101',
+    title: 'Pengenalan ke Logika Pemrograman (Programming Logic 101)',
+    issuer: 'Dicoding Indonesia',
+    category: 'Foundations',
+    image: asset('/certificates/dicoding-RVZK09GGOZD5.jpg'),
+    credentialId: 'RVZK09GGOZD5',
+    verifyUrl: 'https://www.dicoding.com/certificates/RVZK09GGOZD5',
+  },
+  {
+    id: 'dicoding-software-dev',
+    title: 'Memulai Dasar Pemrograman untuk Menjadi Pengembang Software',
+    issuer: 'Dicoding Indonesia',
+    category: 'Foundations',
+    image: asset('/certificates/dicoding-EYX4KD446PDL.jpg'),
+    credentialId: 'EYX4KD446PDL',
+    verifyUrl: 'https://www.dicoding.com/certificates/EYX4KD446PDL',
+  },
+  {
+    id: 'dicoding-financial-literacy',
+    title: 'Introduction to Financial Literacy',
+    issuer: 'Dicoding Indonesia',
+    category: 'General',
+    image: asset('/certificates/dicoding-4EXG3L5DDZRL.jpg'),
+    credentialId: '4EXG3L5DDZRL',
+    verifyUrl: 'https://www.dicoding.com/certificates/4EXG3L5DDZRL',
+  },
+  {
+    id: 'dicoding-dasar-web-2',
+    title: 'Belajar Dasar Pemrograman Web (Archive)',
+    issuer: 'Dicoding Indonesia',
+    category: 'Web & Core',
+    image: asset('/certificates/dicoding-6RPNG1YE9Z2M.jpg'),
+    credentialId: '6RPNG1YE9Z2M',
+    verifyUrl: 'https://www.dicoding.com/certificates/6RPNG1YE9Z2M',
+  },
+];
+
 export const galleryItems: GalleryItem[] = [
+  {
+    id: 'gallery-technovision-01',
+    photoPath: asset('/gallery/technovision-01.jpg'),
+    label: 'Technovision 2025: 1st Place Winner',
+    category: 'Software Innovation',
+    year: '2025',
+    description:
+      'First place award moment for Resdigaza in the Innovation Beyond Code track at Technovision 2025.',
+    contextTags: ['Resdigaza', '1st Place', 'Technovision 2025'],
+    alt: 'Luthfi Rafananda Naufal receiving 1st Place award at Technovision 2025',
+  },
+  {
+    id: 'gallery-technovision-02',
+    photoPath: asset('/gallery/technovision-02.jpg'),
+    label: 'Technovision 2025 Stage Recognition',
+    category: 'Competition Highlight',
+    year: '2025',
+    description:
+      'Award ceremony and technical evaluation highlight following the live Resdigaza demonstration.',
+    contextTags: ['Resdigaza', 'Live Demo', 'Award'],
+    alt: 'Stage recognition during Technovision 2025 award ceremony',
+  },
+  {
+    id: 'gallery-technovision-03',
+    photoPath: asset('/gallery/technovision-03.jpg'),
+    label: 'Technovision 2025 Documentation',
+    category: 'Software Innovation',
+    year: '2025',
+    description:
+      'Event documentation from Technovision 2025 after presenting the full-stack Resdigaza platform.',
+    contextTags: ['Full-Stack', 'Technovision 2025'],
+    alt: 'Documentation photo from Technovision 2025 competition',
+  },
   {
     id: 'gallery-01',
     photoPath: asset('/gallery/01-cv-qa-pipeline.jpg'),
@@ -308,17 +506,6 @@ export const galleryItems: GalleryItem[] = [
       'Interactive HR workload assessment dashboard connected to an independent Python Flask ML inference endpoint deployed on Vercel.',
     contextTags: ['React', 'Express.js', 'Python ML'],
     alt: 'StayPath AI burnout risk prediction dashboard overview',
-  },
-  {
-    id: 'gallery-03',
-    photoPath: asset('/gallery/03-technovision-award.jpg'),
-    label: 'Technovision 2025: 1st Place',
-    category: 'Software Innovation',
-    year: '2025',
-    description:
-      'Live technical architecture presentation and 1st Place award for Resdigaza under the Innovation Beyond Code competition track.',
-    contextTags: ['Resdigaza', '1st Place', 'Live Demo'],
-    alt: 'Technovision 2025 first place software innovation highlight',
   },
   {
     id: 'gallery-04',

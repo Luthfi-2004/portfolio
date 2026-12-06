@@ -1,7 +1,6 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { ArrowDownRight } from 'lucide-react';
 import RotatingText from '@/components/reactbits/RotatingText';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
 import IdCardLanyard from '@/components/sections/IdCardLanyard';
@@ -97,16 +96,19 @@ export default function HeroSection() {
                 <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-base drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-xl">
                   <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#a5d8ff]">Focus</span>
                   <span className="h-4 w-px bg-[#a5d8ff]/30" aria-hidden="true" />
-                  <div className="pointer-events-auto inline-flex min-h-[34px] items-center rounded-md border border-[#a5d8ff]/30 bg-[#050814]/85 px-3 py-1 font-medium text-[#f6f8ff]">
+                  <div className="pointer-events-auto inline-flex items-center">
                     <RotatingText
                       texts={profile.roles}
-                      effect="blur"
+                      effect="slide"
                       direction="up"
-                      rotationInterval={2800}
-                      staggerDuration={0.015}
-                      staggerFrom="first"
+                      highlight={true}
+                      highlightColor="#a5d8ff"
+                      staggerFrom="last"
+                      staggerDuration={0.025}
+                      splitLevelClassName="overflow-hidden pb-0.5 sm:pb-1"
+                      rotationInterval={2400}
                       pauseOnHover={true}
-                      mainClassName="overflow-hidden"
+                      mainClassName="font-semibold tracking-tight rounded-lg px-3 py-1"
                     />
                   </div>
                 </div>
@@ -114,16 +116,6 @@ export default function HeroSection() {
                 <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#f4f4f5] drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)] sm:text-lg">
                   {profile.summary}
                 </p>
-
-                <div className="pointer-events-auto mt-8 flex flex-wrap items-center gap-3">
-                  <a
-                    href="#projects"
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#f6f8ff] px-6 py-3 text-sm font-semibold text-[#050814] transition-colors hover:bg-[#a5d8ff]"
-                  >
-                    <span>Selected Projects</span>
-                    <ArrowDownRight size={17} aria-hidden="true" />
-                  </a>
-                </div>
               </div>
 
               {profile.highlights.length > 0 && (

@@ -120,7 +120,7 @@ export default function ExperienceSection() {
         endHoldVh={75}
         rotationAmount={82}
         easing="easeInOutCubic"
-        sectionLabel="Experience & Stack"
+        sectionLabel="Experience"
         ariaLabel="Industrial experience timeline"
       />
 

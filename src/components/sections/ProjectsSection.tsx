@@ -1,12 +1,73 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ExternalLink, Layers, Lock, TrendingUp, X } from 'lucide-react';
+import { ExternalLink, Globe, Lock, X } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa6';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
 import BlurText from '@/components/reactbits/BlurText';
 import MagicBento, { type MagicBentoItem } from '@/components/reactbits/MagicBento';
 import { projects, type ProjectItem } from '@/data/portfolio';
+
+function LiveWebPreview({ project }: { project: ProjectItem }) {
+  const [loaded, setLoaded] = useState(false);
+  const hostLabel = project.demoUrl
+    ? project.demoUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+    : 'internal.plant.local/greensand-qc';
+
+  return (
+    <div className="overflow-hidden rounded-xl border border-white/12 bg-[#050505]">
+      <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0b0b0e] px-3 py-2">
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          <span className="h-2 w-2 rounded-full bg-white/20" />
+          <span className="h-2 w-2 rounded-full bg-white/15" />
+          <span className="h-2 w-2 rounded-full bg-white/10" />
+        </div>
+        <div className="flex min-w-0 items-center gap-1.5 rounded border border-white/[0.08] bg-[#050505] px-2.5 py-0.5 font-mono text-[10px] text-[#a1a1aa]">
+          {project.demoUrl ? (
+            <Globe size={10} className="shrink-0 text-[#a5d8ff]" aria-hidden="true" />
+          ) : (
+            <Lock size={10} className="shrink-0 text-[#a1a1aa]" aria-hidden="true" />
+          )}
+          <span className="truncate">{hostLabel}</span>
+        </div>
+        <span className="w-6 shrink-0" aria-hidden="true" />
+      </div>
+
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#08080b]">
+        {project.demoUrl ? (
+          <>
+            {!loaded && (
+              <div className="absolute inset-0 flex items-center justify-center bg-[#08080b] font-mono text-[11px] text-[#a1a1aa]">
+                Loading live preview...
+              </div>
+            )}
+            <iframe
+              src={project.demoUrl}
+              title={`${project.title} live landing page preview`}
+              loading="lazy"
+              tabIndex={-1}
+              onLoad={() => setLoaded(true)}
+              sandbox="allow-scripts allow-same-origin"
+              className={`pointer-events-none h-[300%] w-[300%] origin-top-left scale-[0.333333] border-0 transition-opacity duration-500 ${
+                loaded ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          </>
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 bg-gradient-to-br from-[#101015] via-[#09090c] to-[#050505] px-5 text-center">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/14 bg-white/[0.04] text-[#e4e4e7]">
+              <Lock size={18} aria-hidden="true" />
+            </span>
+            <p className="m-0 font-display text-sm font-bold text-white">{project.title}</p>
+            <p className="m-0 font-mono text-[11px] text-[#a1a1aa]">
+              Private Factory Network · Internal Deployment
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default function ProjectsSection() {
   const [selected, setSelected] = useState<ProjectItem | null>(null);
@@ -39,99 +100,68 @@ export default function ProjectsSection() {
         colSpan: 1,
         onClick: () => setSelected(project),
         content: (
-          <div className="flex h-full flex-col justify-between gap-6">
+          <div className="flex h-full flex-col justify-between gap-5">
             <div className="flex flex-col gap-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="font-mono text-xs text-[#a1a1aa]">
-                  <span>{project.category}</span>
-                </div>
-                <span className="rounded border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-[#e4e4e7]">
-                  {project.deploymentType}
-                </span>
-              </div>
+              <LiveWebPreview project={project} />
 
               <div>
-                <h3 className="font-display text-2xl font-bold tracking-tight text-white sm:text-[1.7rem]">
-                  {project.title}
-                </h3>
-                <p className="mt-1 text-sm font-medium text-[#e4e4e7]">{project.subtitle}</p>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#a1a1aa]">{project.summary}</p>
-              </div>
-
-              <div className="rounded-xl border border-white/[0.09] bg-[#050505]/70 p-3.5">
-                <div className="mb-2.5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#a1a1aa]">
-                  <Layers size={13} aria-hidden="true" />
-                  <span>System Architecture</span>
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="font-display text-2xl font-bold tracking-tight text-white">
+                    {project.title}
+                  </h3>
+                  <span className="shrink-0 font-mono text-xs text-[#a1a1aa]">{project.year}</span>
                 </div>
-                <ol className="m-0 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2">
-                  {project.architecture.map(stage => (
-                    <li
-                      key={stage}
-                      className="flex items-center rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-2 text-xs text-[#e4e4e7]"
-                    >
-                      <span className="leading-snug">{stage}</span>
-                    </li>
-                  ))}
-                </ol>
+                <p className="mt-1 text-sm font-medium text-[#e4e4e7]">{project.subtitle}</p>
+                <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-[#a1a1aa]">
+                  {project.summary}
+                </p>
               </div>
             </div>
 
             <div className="flex flex-col gap-4 border-t border-white/[0.08] pt-4">
-              <div className="flex items-start gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-2 text-xs leading-relaxed text-[#f6f8ff]">
-                <TrendingUp size={14} className="mt-0.5 shrink-0 text-[#a5d8ff]" aria-hidden="true" />
-                <span>{project.impactMetric}</span>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label={`${project.title} technology stack`}>
-                  {project.stack.map(tech => (
-                    <li
-                      key={tech}
-                      className="rounded border border-white/[0.1] bg-[#050505] px-2.5 py-1 font-mono text-[11px] text-[#e4e4e7]"
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={e => e.stopPropagation()}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#050505] transition-colors hover:bg-[#e4e4e7]"
-                    >
-                      <span>Live Demo</span>
-                      <ExternalLink size={14} aria-hidden="true" />
-                    </a>
-                  )}
-                  {project.repoUrl ? (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={e => e.stopPropagation()}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-white/20 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:border-white/45 hover:bg-white/[0.1]"
-                    >
-                      <FaGithub size={14} aria-hidden="true" />
-                      <span>Source Code</span>
-                    </a>
-                  ) : (
-                    <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-white/12 bg-[#050505] px-3.5 py-2 font-mono text-[11px] text-[#a1a1aa]">
-                      <Lock size={13} aria-hidden="true" />
-                      <span>Proprietary / Internal System</span>
-                    </span>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setSelected(project)}
-                    className="inline-flex min-h-[44px] items-center rounded-lg border border-white/20 bg-white/[0.04] px-4 py-2 text-xs font-medium text-white transition-colors hover:border-white/45 hover:bg-white/[0.1]"
+              <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label={`${project.title} technology stack`}>
+                {project.stack.map(tech => (
+                  <li
+                    key={tech}
+                    className="rounded border border-white/[0.1] bg-[#050505] px-2.5 py-1 font-mono text-[11px] text-[#e4e4e7]"
                   >
-                    System Details
-                  </button>
-                </div>
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {project.demoUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={e => e.stopPropagation()}
+                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#050505] transition-colors hover:bg-[#e4e4e7]"
+                  >
+                    <span>Live Demo</span>
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={e => e.stopPropagation()}
+                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-white/20 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:border-white/45 hover:bg-white/[0.1]"
+                  >
+                    <FaGithub size={14} aria-hidden="true" />
+                    <span>Code</span>
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setSelected(project)}
+                  className="inline-flex min-h-[42px] items-center rounded-lg border border-white/20 bg-white/[0.04] px-4 py-2 text-xs font-medium text-white transition-colors hover:border-white/45 hover:bg-white/[0.1]"
+                >
+                  Details
+                </button>
               </div>
             </div>
           </div>
@@ -145,10 +175,9 @@ export default function ProjectsSection() {
       <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
         <AnimatedContent distance={32} duration={0.7}>
           <div className="mb-10 sm:mb-12">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#a1a1aa]">Selected Projects</p>
             <BlurText
               as="h2"
-              text="Systems Built & Shipped"
+              text="Projects"
               effect="blur"
               animateBy="words"
               direction="top"
@@ -156,7 +185,7 @@ export default function ProjectsSection() {
               stepDuration={0.32}
               blur={8}
               distance={24}
-              className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl"
+              className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl"
             />
           </div>
 

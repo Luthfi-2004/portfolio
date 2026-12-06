@@ -29,7 +29,7 @@ export default function ScrollSignalPath({ children }: ScrollSignalPathProps) {
   return (
     <div ref={containerRef} className="relative w-full">
       <div
-        className="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden md:block"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-55 md:opacity-100"
         aria-hidden="true"
       >
         <svg
