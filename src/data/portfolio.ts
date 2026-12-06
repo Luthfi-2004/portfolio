@@ -188,7 +188,7 @@ export const projects: ProjectItem[] = [
       'Delivered a working end-to-end prototype with persistent data flow rather than static slides',
       'Defended system architecture, data modeling, and edge-case handling before technical judges',
     ],
-    demoUrl: null,
+    demoUrl: 'https://resdigaza.my.id/',
     repoUrl: 'https://github.com/Luthfi-2004',
     deploymentType: 'Competition Winner',
   },
