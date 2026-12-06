@@ -144,26 +144,20 @@ export default function ProjectsSection() {
     <section id="projects" className="relative w-full py-20 sm:py-28">
       <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
         <AnimatedContent distance={32} duration={0.7}>
-          <div className="mb-10 flex flex-col gap-4 sm:mb-12 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#a1a1aa]">Selected Projects</p>
-              <BlurText
-                as="h2"
-                text="Systems Built & Shipped"
-                effect="blur"
-                animateBy="words"
-                direction="top"
-                delay={90}
-                stepDuration={0.32}
-                blur={8}
-                distance={24}
-                className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl"
-              />
-            </div>
-            <p className="max-w-lg text-sm leading-relaxed text-[#a1a1aa]">
-              Three core works spanning predictive HR machine learning, shop-floor factory digitalization, and
-              competition-winning full-stack engineering.
-            </p>
+          <div className="mb-10 sm:mb-12">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#a1a1aa]">Selected Projects</p>
+            <BlurText
+              as="h2"
+              text="Systems Built & Shipped"
+              effect="blur"
+              animateBy="words"
+              direction="top"
+              delay={90}
+              stepDuration={0.32}
+              blur={8}
+              distance={24}
+              className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl"
+            />
           </div>
 
           <MagicBento

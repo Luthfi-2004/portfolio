@@ -96,27 +96,22 @@ export default function CertificatesSection() {
     <section id="certificates" className="relative w-full border-t border-white/[0.09] py-20 sm:py-28">
       <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
         <AnimatedContent distance={32} duration={0.7}>
-          <div className="mb-10 flex flex-col gap-4 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#a1a1aa]">
-                Certificates &amp; Credentials
-              </p>
-              <BlurText
-                as="h2"
-                text="Credentials & Recognition"
-                effect="blur"
-                animateBy="words"
-                direction="top"
-                delay={90}
-                stepDuration={0.32}
-                blur={8}
-                distance={24}
-                className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl"
-              />
-            </div>
-            <p className="max-w-lg text-sm leading-relaxed text-[#a1a1aa]">
-              Verified cloud, AI, Kubernetes certifications via Credly and software innovation awards.
+          <div className="mb-10 sm:mb-12">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#a1a1aa]">
+              Certificates &amp; Credentials
             </p>
+            <BlurText
+              as="h2"
+              text="Credentials & Recognition"
+              effect="blur"
+              animateBy="words"
+              direction="top"
+              delay={90}
+              stepDuration={0.32}
+              blur={8}
+              distance={24}
+              className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl"
+            />
           </div>
 
           {/* 2+1 Editorial Bento layout using PixelCard (2 Credly cards side-by-side + 1 wide featured award card) */}
