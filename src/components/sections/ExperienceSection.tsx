@@ -19,8 +19,8 @@ import {
   SiCodeigniter,
   SiExpress,
 } from 'react-icons/si';
+import LogoLoop, { type LogoItem } from '@/components/reactbits/LogoLoop';
 import { ScrollTimeline, type TimelineItem } from '@/components/ui/scroll-timeline';
-import ScrollStackConvergence, { type StackIconEntry } from '@/components/ui/ScrollStackConvergence';
 import { experiences } from '@/data/portfolio';
 
 const STACK_ICON_MAP: Record<string, ReactNode> = {
@@ -93,18 +93,18 @@ export default function ExperienceSection() {
     []
   );
 
-  const stackIcons: StackIconEntry[] = useMemo(
+  const stackLogos: LogoItem[] = useMemo(
     () => [
-      { icon: <SiPython />, label: 'Python' },
-      { icon: <SiOpencv />, label: 'OpenCV' },
-      { icon: <SiFlask />, label: 'Flask' },
-      { icon: <SiPhp />, label: 'PHP' },
-      { icon: <SiLaravel />, label: 'Laravel' },
-      { icon: <SiReact />, label: 'React' },
-      { icon: <SiNextdotjs />, label: 'Next.js' },
-      { icon: <SiGo />, label: 'Go' },
-      { icon: <SiMysql />, label: 'MySQL' },
-      { icon: <SiPostgresql />, label: 'PostgreSQL' },
+      { node: <SiPython />, title: 'Python' },
+      { node: <SiOpencv />, title: 'OpenCV' },
+      { node: <SiFlask />, title: 'Flask' },
+      { node: <SiPhp />, title: 'PHP' },
+      { node: <SiLaravel />, title: 'Laravel' },
+      { node: <SiReact />, title: 'React' },
+      { node: <SiNextdotjs />, title: 'Next.js' },
+      { node: <SiGo />, title: 'Go' },
+      { node: <SiMysql />, title: 'MySQL' },
+      { node: <SiPostgresql />, title: 'PostgreSQL' },
     ],
     []
   );
@@ -124,7 +124,23 @@ export default function ExperienceSection() {
         ariaLabel="Industrial experience timeline"
       />
 
-      <ScrollStackConvergence items={stackIcons} heading="Tech Stack" />
+      {/* Full-bleed edge-to-edge LogoLoop marquee across 100% viewport width. */}
+      <div className="w-full border-y border-white/[0.1] bg-[#08080a] py-7 text-[#e4e4e7]">
+        <LogoLoop
+          logos={stackLogos}
+          speed={52}
+          direction="left"
+          logoHeight={26}
+          gap={56}
+          pauseOnHover={true}
+          fadeOut={true}
+          fadeOutColor="#050505"
+          scaleOnHover={true}
+          labels="inline"
+          draggable={true}
+          ariaLabel="Core engineering technologies"
+        />
+      </div>
     </section>
   );
 }
