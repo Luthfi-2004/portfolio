@@ -453,6 +453,28 @@ export const additionalCertificates: AdditionalCertificateItem[] = [
 
 export const galleryItems: GalleryItem[] = [
   {
+    id: 'gallery-aicc-user-review',
+    photoPath: asset('/gallery/aicc-user-review.jpg'),
+    label: 'Application Review with Users',
+    category: 'PT Asian Isuzu Casting Center',
+    year: '2025',
+    description:
+      'Reviewing the web-based QC & Traceability application directly with plant users to align workflows with daily shop-floor SOPs.',
+    contextTags: ['User Review', 'QC Traceability', 'PT AICC'],
+    alt: 'Luthfi Rafananda Naufal discussing application review with users at PT Asian Isuzu Casting Center',
+  },
+  {
+    id: 'gallery-aicc-it-team',
+    photoPath: asset('/gallery/aicc-it-team.jpg'),
+    label: 'IT Division: PT AICC',
+    category: 'Industrial Internship',
+    year: '2026',
+    description:
+      'Final day with the IT team at PT Asian Isuzu Casting Center after completing the 6-month industrial IT programming internship.',
+    contextTags: ['IT Team', 'PT AICC', 'Internship'],
+    alt: 'Group photo with the IT team on the final day at PT Asian Isuzu Casting Center',
+  },
+  {
     id: 'gallery-technovision-01',
     photoPath: asset('/gallery/technovision-01.jpg'),
     label: 'Technovision 2025: 1st Place Winner',
@@ -484,50 +506,6 @@ export const galleryItems: GalleryItem[] = [
       'Event documentation from Technovision 2025 after presenting the full-stack Resdigaza platform.',
     contextTags: ['Full-Stack', 'Technovision 2025'],
     alt: 'Documentation photo from Technovision 2025 competition',
-  },
-  {
-    id: 'gallery-01',
-    photoPath: asset('/gallery/01-cv-qa-pipeline.jpg'),
-    label: 'VisionQE: Brake Caliper AI Inspection',
-    category: 'Industrial Machine Vision',
-    year: '2026',
-    description:
-      'Hybrid DirectShow + Docker CUDA FP16 inspection pipeline running YOLO detection & segmentation for 11-component brake caliper verification with Mitsubishi FX5U PLC SLMP interlocks.',
-    contextTags: ['PyTorch CUDA', 'YOLO', 'Docker', 'PLC SLMP'],
-    alt: 'VisionQE industrial brake caliper AI inspection architecture overview',
-  },
-  {
-    id: 'gallery-02',
-    photoPath: asset('/gallery/02-staypath-dashboard.jpg'),
-    label: 'StayPath AI Burnout Predictor',
-    category: 'Machine Learning Web',
-    year: '2025',
-    description:
-      'Interactive HR workload assessment dashboard connected to an independent Python Flask ML inference endpoint deployed on Vercel.',
-    contextTags: ['React', 'Express.js', 'Python ML'],
-    alt: 'StayPath AI burnout risk prediction dashboard overview',
-  },
-  {
-    id: 'gallery-04',
-    photoPath: asset('/gallery/04-greensand-reporting.jpg'),
-    label: 'Greensand Reporting System',
-    category: 'Factory Digitalization',
-    year: '2025',
-    description:
-      'Internal foundry sand-quality reporting interface built with Laravel, CodeIgniter, and MySQL to automate shift QC summaries.',
-    contextTags: ['Laravel', 'CodeIgniter', 'MySQL'],
-    alt: 'Greensand industrial shift reporting system overview',
-  },
-  {
-    id: 'gallery-05',
-    photoPath: asset('/gallery/05-qc-traceability.jpg'),
-    label: 'QC Traceability & Edge Lab',
-    category: 'Plant Infrastructure',
-    year: '2025',
-    description:
-      'Manufacturing QC traceability workflows, ERP integration touchpoints, and Raspberry Pi edge device diagnostics on the plant floor.',
-    contextTags: ['Traceability', 'ERP', 'Raspberry Pi'],
-    alt: 'Industrial QC traceability and Raspberry Pi edge infrastructure overview',
   },
 ];
 
