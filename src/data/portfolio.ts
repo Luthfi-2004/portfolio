@@ -453,6 +453,17 @@ export const additionalCertificates: AdditionalCertificateItem[] = [
 
 export const galleryItems: GalleryItem[] = [
   {
+    id: 'gallery-staypath-presentation',
+    photoPath: asset('/gallery/staypath-ai-presentation.jpg'),
+    label: 'StayPath AI Presentation',
+    category: 'Coding Camp Dicoding',
+    year: '2026',
+    description:
+      'Presenting StayPath AI with teammates during the Dicoding Coding Camp capstone showcase where the burnout prediction platform was built.',
+    contextTags: ['StayPath AI', 'Dicoding', 'Capstone'],
+    alt: 'Team presentation of the StayPath AI application during Dicoding Coding Camp',
+  },
+  {
     id: 'gallery-aicc-user-review',
     photoPath: asset('/gallery/aicc-user-review.jpg'),
     label: 'Application Review with Users',
