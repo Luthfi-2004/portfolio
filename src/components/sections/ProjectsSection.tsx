@@ -6,6 +6,7 @@ import { FaGithub } from 'react-icons/fa6';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
 import BlurText from '@/components/reactbits/BlurText';
 import MagicBento, { type MagicBentoItem } from '@/components/reactbits/MagicBento';
+import LazyMount from '@/components/ui/LazyMount';
 import { projects, type ProjectItem } from '@/data/portfolio';
 
 function LiveWebPreview({ project }: { project: ProjectItem }) {
@@ -35,7 +36,15 @@ function LiveWebPreview({ project }: { project: ProjectItem }) {
 
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#08080b]">
         {project.demoUrl ? (
-          <>
+          <LazyMount
+            rootMargin="300px"
+            className="h-full w-full"
+            fallback={
+              <div className="absolute inset-0 flex items-center justify-center bg-[#08080b] font-mono text-[11px] text-[#a1a1aa]">
+                Loading live preview...
+              </div>
+            }
+          >
             {!loaded && (
               <div className="absolute inset-0 flex items-center justify-center bg-[#08080b] font-mono text-[11px] text-[#a1a1aa]">
                 Loading live preview...
@@ -52,7 +61,7 @@ function LiveWebPreview({ project }: { project: ProjectItem }) {
                 loaded ? 'opacity-100' : 'opacity-0'
               }`}
             />
-          </>
+          </LazyMount>
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 bg-gradient-to-br from-[#101015] via-[#09090c] to-[#050505] px-5 text-center">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/14 bg-white/[0.04] text-[#e4e4e7]">

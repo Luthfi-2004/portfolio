@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import {
   Award,
   CheckCircle2,
@@ -10,10 +11,15 @@ import {
 } from 'lucide-react';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
 import BlurText from '@/components/reactbits/BlurText';
-import CircularGallery, { type CircularGalleryItem } from '@/components/reactbits/CircularGallery';
+import type { CircularGalleryItem } from '@/components/reactbits/CircularGallery';
 import PixelCard from '@/components/reactbits/PixelCard';
 import CredlyBadge from '@/components/ui/CredlyBadge';
+import LazyMount from '@/components/ui/LazyMount';
 import { additionalCertificates, certificates, profile, type CertificateItem } from '@/data/portfolio';
+
+const CircularGallery = dynamic(() => import('@/components/reactbits/CircularGallery'), {
+  ssr: false,
+});
 
 function TypographicCredentialPreview({ cert }: { cert: CertificateItem }) {
   return (
@@ -214,6 +220,8 @@ export default function CertificatesSection() {
                             <img
                               src={cert.photoPath}
                               alt={`${cert.title} preview`}
+                              loading="lazy"
+                              decoding="async"
                               className="block h-auto w-full object-contain transition-transform duration-300 group-hover/thumb:scale-[1.015]"
                             />
                           </button>
@@ -244,7 +252,10 @@ export default function CertificatesSection() {
               </h3>
             </div>
 
-            <div className="relative -mx-6 h-[360px] sm:-mx-10 sm:h-[500px] lg:-mx-16 lg:h-[600px] xl:-mx-20">
+            <LazyMount
+              rootMargin="350px"
+              className="relative -mx-6 h-[360px] sm:-mx-10 sm:h-[500px] lg:-mx-16 lg:h-[600px] xl:-mx-20"
+            >
               <CircularGallery
                 items={circularItems}
                 bend={2.2}
@@ -259,7 +270,7 @@ export default function CertificatesSection() {
                 openOnClick={true}
                 captureVerticalWheel={false}
               />
-            </div>
+            </LazyMount>
           </div>
         </AnimatedContent>
       </div>

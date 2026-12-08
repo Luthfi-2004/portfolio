@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { profile } from '@/data/portfolio';
+import { profile } from '@/data/hero';
 
 const Lanyard = dynamic(() => import('@/components/reactbits/Lanyard'), {
   ssr: false,
@@ -209,7 +209,7 @@ function createFrontTexture(avatarImg: HTMLImageElement | null): string {
   ctx.fillText('github.com/Luthfi-2004', w / 2, 946);
   ctx.textAlign = 'left';
 
-  return canvas.toDataURL('image/png');
+  return canvas.toDataURL('image/jpeg', 0.88);
 }
 
 function createBackTexture(): string {
@@ -279,7 +279,7 @@ function createBackTexture(): string {
 
   ctx.textAlign = 'left';
 
-  return canvas.toDataURL('image/png');
+  return canvas.toDataURL('image/jpeg', 0.88);
 }
 
 function createStrapTexture(): string {
@@ -313,7 +313,7 @@ function createStrapTexture(): string {
     ctx.fillText(phrase, x, h / 2);
   }
 
-  return canvas.toDataURL('image/png');
+  return canvas.toDataURL('image/jpeg', 0.88);
 }
 
 export default function IdCardLanyard({

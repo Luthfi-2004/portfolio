@@ -1,7 +1,6 @@
 'use client';
 
-import { useRef, type ReactNode } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 export interface ScrollSignalPathProps {
   children: ReactNode;
@@ -13,18 +12,60 @@ const CONDUIT_PATH =
 
 export default function ScrollSignalPath({ children }: ScrollSignalPathProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const pathRef = useRef<SVGPathElement>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start 78%', 'end 92%'],
-  });
+  useEffect(() => {
+    const container = containerRef.current;
+    const path = pathRef.current;
+    if (!container || !path) return;
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 26,
-    restDelta: 0.001,
-  });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      path.style.strokeDashoffset = '0';
+      return;
+    }
+
+    let raf = 0;
+    let current = 0;
+    let target = 0;
+
+    const readTarget = () => {
+      const rect = container.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const start = rect.top - vh * 0.78;
+      const end = rect.bottom - vh * 0.92;
+      const span = Math.max(1, end - start);
+      target = Math.max(0, Math.min(1, -start / span));
+    };
+
+    const tick = () => {
+      raf = 0;
+      current += (target - current) * 0.14;
+      if (Math.abs(target - current) < 0.001) {
+        current = target;
+      } else {
+        raf = requestAnimationFrame(tick);
+      }
+      path.style.strokeDashoffset = String(1 - current);
+    };
+
+    const onScroll = () => {
+      readTarget();
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    readTarget();
+    current = target;
+    path.style.strokeDashoffset = String(1 - current);
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
 
   return (
     <div ref={containerRef} className="relative w-full">
@@ -54,13 +95,15 @@ export default function ScrollSignalPath({ children }: ScrollSignalPathProps) {
             vectorEffect="non-scaling-stroke"
           />
 
-          <motion.path
+          <path
+            ref={pathRef}
             d={CONDUIT_PATH}
+            pathLength={1}
             stroke="url(#scroll-conduit-grad)"
             strokeWidth="1.75"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
-            style={reduced ? undefined : { pathLength: smoothProgress }}
+            style={{ strokeDasharray: 1, strokeDashoffset: 1 }}
           />
         </svg>
       </div>

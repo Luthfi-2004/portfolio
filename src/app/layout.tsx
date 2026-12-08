@@ -5,9 +5,10 @@ import './globals.css';
 // Syne carries architectural geometry for display headings; Jakarta keeps body prose crisp; IBM Plex Mono frames technical metadata.
 const syne = Syne({
   subsets: ['latin'],
-  weight: ['600', '700', '800'],
+  weight: ['700', '800'],
   variable: '--font-syne',
   display: 'swap',
+  preload: false,
 });
 
 const jakarta = Plus_Jakarta_Sans({
@@ -15,13 +16,15 @@ const jakarta = Plus_Jakarta_Sans({
   weight: ['400', '500', '600', '700'],
   variable: '--font-jakarta',
   display: 'swap',
+  preload: false,
 });
 
 const ibmMono = IBM_Plex_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400'],
   variable: '--font-ibm-mono',
   display: 'swap',
+  preload: false,
 });
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';

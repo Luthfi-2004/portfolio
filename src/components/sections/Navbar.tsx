@@ -1,11 +1,74 @@
 'use client';
 
-import { useEffect, useState, useCallback, useMemo, useRef } from 'react';
-import { Menu, X } from 'lucide-react';
-import GooeyNav from '@/components/reactbits/GooeyNav';
-import { navSections, profile } from '@/data/portfolio';
+import { useEffect, useState, useCallback, useMemo, useRef, useSyncExternalStore } from 'react';
+import dynamic from 'next/dynamic';
+import { navSections, profile } from '@/data/hero';
+
+function MenuIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4 12h16" />
+      <path d="M4 6h16" />
+      <path d="M4 18h16" />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  );
+}
+
+const GooeyNav = dynamic(() => import('@/components/reactbits/GooeyNav'), {
+  ssr: false,
+});
+
+const DESKTOP_NAV_MEDIA = '(min-width: 768px)';
+
+function subscribeDesktopNav(cb: () => void) {
+  const mql = window.matchMedia(DESKTOP_NAV_MEDIA);
+  mql.addEventListener('change', cb);
+  return () => mql.removeEventListener('change', cb);
+}
+
+function getDesktopNavSnapshot() {
+  return window.matchMedia(DESKTOP_NAV_MEDIA).matches;
+}
+
+function getServerDesktopNavSnapshot() {
+  return false;
+}
 
 export default function Navbar() {
+  const isDesktopNav = useSyncExternalStore(
+    subscribeDesktopNav,
+    getDesktopNavSnapshot,
+    getServerDesktopNavSnapshot
+  );
   const [activeIndex, setActiveIndex] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -116,25 +179,46 @@ export default function Navbar() {
               isScrolled ? '' : 'drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]'
             }`}
           >
-            <GooeyNav
-              items={navItems}
-              activeIndex={activeIndex}
-              onChange={(index, item) => scrollToSection(index, item.href)}
-              frame={false}
-              theme="dark"
-              size="sm"
-              color="#ffffff"
-              activeTextColor="#050505"
-              colors={['#ffffff', '#e4e4e7', '#a1a1aa']}
-              particleCount={10}
-              spread={42}
-              gooeyness={0.44}
-              style={
-                isScrolled
-                  ? undefined
-                  : ({ '--gn-muted': '#ffffff' } as React.CSSProperties)
-              }
-            />
+            {isDesktopNav ? (
+              <GooeyNav
+                items={navItems}
+                activeIndex={activeIndex}
+                onChange={(index, item) => scrollToSection(index, item.href)}
+                frame={false}
+                theme="dark"
+                size="sm"
+                color="#ffffff"
+                activeTextColor="#050505"
+                colors={['#ffffff', '#e4e4e7', '#a1a1aa']}
+                particleCount={10}
+                spread={42}
+                gooeyness={0.44}
+                style={
+                  isScrolled
+                    ? undefined
+                    : ({ '--gn-muted': '#ffffff' } as React.CSSProperties)
+                }
+              />
+            ) : (
+              <ul className="m-0 flex list-none items-center gap-1 p-0">
+                {navSections.map((section, idx) => (
+                  <li key={section.id}>
+                    <a
+                      href={section.href}
+                      onClick={e => {
+                        e.preventDefault();
+                        scrollToSection(idx, section.href);
+                      }}
+                      className={`inline-flex items-center rounded-full px-3.5 py-2 text-xs font-medium ${
+                        idx === activeIndex ? 'bg-white text-[#050505]' : 'text-white'
+                      }`}
+                    >
+                      {section.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <button
@@ -149,7 +233,7 @@ export default function Navbar() {
             }`}
           >
             <span>{mobileOpen ? 'Close' : 'Menu'}</span>
-            {mobileOpen ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}
+            {mobileOpen ? <CloseIcon /> : <MenuIcon />}
           </button>
         </nav>
       </div>

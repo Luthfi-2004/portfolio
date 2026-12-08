@@ -112,8 +112,83 @@ body {
   background: #52525b;
 }
 
+@keyframes preloader-root-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes preloader-seal-hide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes preloader-wordmark-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes preloader-stair-up {
+  from {
+    transform: translate3d(0, 0%, 0);
+  }
+  to {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+@keyframes preloader-reduced-fade {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.preloader-root {
+  animation: preloader-root-hide 1ms linear 910ms forwards;
+}
+
+.preloader-seal {
+  animation: preloader-seal-hide 1ms linear 200ms forwards;
+}
+
+.preloader-wordmark {
+  animation: preloader-wordmark-out 220ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+}
+
+.preloader-stair-front {
+  animation: preloader-stair-up 420ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.preloader-stair-back {
+  animation: preloader-stair-up 440ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .preloader-root {
+    animation: preloader-reduced-fade 240ms ease-out 100ms forwards;
+  }
+
+  .preloader-seal,
+  .preloader-wordmark,
+  .preloader-stair-front,
+  .preloader-stair-back {
+    animation: none;
   }
 }
